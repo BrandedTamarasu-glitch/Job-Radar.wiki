@@ -54,14 +54,14 @@ Job Radar is a command-line tool that runs in Terminal. Follow these steps:
 
 2. **Run from Terminal**:
    ```bash
-   /Applications/JobRadar.app/Contents/MacOS/JobRadar
+   /Applications/JobRadar.app/Contents/MacOS/job-radar
    ```
 
    The interactive setup wizard will launch in your terminal.
 
 3. **Optional: Create an alias** for easier access:
    ```bash
-   echo 'alias job-radar="/Applications/JobRadar.app/Contents/MacOS/JobRadar"' >> ~/.zshrc
+   echo 'alias job-radar="/Applications/JobRadar.app/Contents/MacOS/job-radar"' >> ~/.zshrc
    source ~/.zshrc
    ```
 
