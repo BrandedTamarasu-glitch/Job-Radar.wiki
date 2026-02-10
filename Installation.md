@@ -45,27 +45,26 @@ tar -xzf job-radar-vX.X.X-linux.tar.gz
 
 **macOS:**
 
-Job Radar is a command-line tool that runs in Terminal. Follow these steps:
-
 1. **Remove quarantine attribute** (required for unsigned apps):
    ```bash
    xattr -d com.apple.quarantine /Applications/JobRadar.app
    ```
 
-2. **Run from Terminal**:
-   ```bash
-   /Applications/JobRadar.app/Contents/MacOS/job-radar
-   ```
+2. **Double-click `JobRadar.app`** to launch
 
-   The interactive setup wizard will launch in your terminal.
+   The app will open a Terminal window and run the interactive setup wizard.
 
-3. **Optional: Create an alias** for easier access:
-   ```bash
-   echo 'alias job-radar="/Applications/JobRadar.app/Contents/MacOS/job-radar"' >> ~/.zshrc
-   source ~/.zshrc
-   ```
+**Alternative: Run from Terminal directly**
 
-   After this, you can just type `job-radar` to run it.
+For advanced users or to create an alias:
+```bash
+# Run directly
+/Applications/JobRadar.app/Contents/MacOS/job-radar-cli
+
+# Or create an alias
+echo 'alias job-radar="/Applications/JobRadar.app/Contents/MacOS/job-radar-cli"' >> ~/.zshrc
+source ~/.zshrc
+```
 
 **Linux:**
 ```bash
