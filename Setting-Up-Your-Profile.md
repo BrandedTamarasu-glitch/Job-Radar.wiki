@@ -1,235 +1,121 @@
 # Setting Up Your Profile
 
-Your profile is a JSON file that tells Job Radar what kind of jobs you're looking for. It uses this to decide which boards to search, what queries to run, and how to score the results.
+Your profile tells Job Radar what kind of jobs you're looking for. It's used to decide which boards to search, what queries to run, and how to score the results.
 
-## Creating Your Profile
+**New in v1.1:** The interactive setup wizard walks you through creating your profile — no manual file editing required!
 
-From the Job-Radar folder, copy the template:
+## First-Run Wizard
 
-```bash
-cp profiles/_template.json profiles/your_name.json
-```
+When you launch Job Radar for the first time, you'll see an interactive wizard that guides you through each field with examples and validation.
 
-Then open `profiles/your_name.json` in any text editor (Notepad, TextEdit, VS Code — whatever you have) and fill it in.
+### What You'll Be Asked
 
-## Required Fields
+#### 1. Your Name
+Used in the report header.
 
-These three fields are required. Job Radar won't run without them.
+**Example:** "Jane Smith"
 
-### name
-
-Your name. Used in the report header.
-
-```json
-"name": "Jane Smith"
-```
-
-### target_titles
-
-The job titles you're searching for. Put your top choice first. The first 4 are used as search queries on Dice. The first 2 are also searched on RemoteOK and We Work Remotely.
-
-```json
-"target_titles": [
-    "Business Analyst",
-    "Senior Business Analyst",
-    "Product Analyst",
-    "Requirements Analyst"
-]
-```
-
-### core_skills
-
+#### 2. Core Skills
 Your top 5-7 skills. These are the most important factor in scoring — jobs get scored higher when they mention these. Only list what you're strongest in.
 
-```json
-"core_skills": [
-    "SQL",
-    "Jira",
-    "Agile",
-    "Requirements Elicitation",
-    "UAT"
-]
-```
+**Example:** "Python, JavaScript, React, AWS, PostgreSQL"
 
-## Recommended Fields
+**Tips:**
+- List your strongest skills first
+- Use common industry names (e.g., "JavaScript" not "JS", "AWS" not "Amazon Web Services")
+- 5-7 skills is the sweet spot
 
-These aren't required but they make scoring much more accurate.
+#### 3. Target Job Titles
+The job titles you're searching for. Put your top choice first. The first 4 are used as search queries on Dice. The first 2 are also searched on RemoteOK and We Work Remotely.
 
-### level
+**Example:** "Software Engineer, Full Stack Developer, Backend Engineer"
 
-Your career level. Options: `"junior"`, `"mid"`, `"senior"`, `"principal"`.
+**Tips:**
+- Put your primary target first
+- Include variations (e.g., "Data Analyst" and "Business Analyst")
+- 3-5 titles typically covers most use cases
 
-```json
-"level": "senior"
-```
+#### 4. Location Preference
+Where you want to work or if you're open to remote. This affects scoring but doesn't filter results (you'll still see all jobs).
 
-### years_experience
+**Example:** "Remote" or "San Francisco" or "Hybrid (Boston area)"
 
-How many years you've been working professionally.
+**Tips:**
+- "Remote" works for fully remote roles
+- Specify a city if you have geographic constraints
+- Can say "Remote or NYC" for multiple options
 
-```json
-"years_experience": 8
-```
+#### 5. Dealbreakers
+Requirements that automatically disqualify a job. Common examples include:
+- "relocation required"
+- "on-site only"
+- "No sponsorship" (if you need sponsorship)
+- "Must have security clearance"
 
-### secondary_skills
+**Example:** "relocation required, on-site only"
 
-Skills you know but aren't your main focus. These count at half weight in scoring.
+**Tips:**
+- Use exact phrases from job postings
+- Lowercase is fine
+- Separate multiple dealbreakers with commas
 
-```json
-"secondary_skills": [
-    "Python",
-    "Tableau",
-    "Confluence",
-    "Power BI",
-    "Scrum"
-]
-```
+#### 6. Minimum Score
+The minimum match score (1.0-5.0) for jobs to appear in your report. Default is 2.8.
 
-### location
+**Example:** 2.8 or 3.0
 
-Where you're based. Used to check if hybrid/onsite jobs are near you.
+**Tips:**
+- 2.8 = "worth reviewing" threshold (default)
+- 3.5 = "recommended" - only strong matches
+- 4.0 = "highly recommended" - only excellent matches
 
-```json
-"location": "Chicago, IL"
-```
+#### 7. New-Only Mode
+Whether to show only new (unseen) jobs or include jobs from previous searches.
 
-### arrangement
+**Example:** Yes (default)
 
-What work setups you'd accept. Options: `"remote"`, `"hybrid"`, `"onsite"`.
+**Tips:**
+- "Yes" is recommended for daily searches
+- "No" is useful when searching a new date range
 
-```json
-"arrangement": ["remote", "hybrid"]
-```
+### Where Your Profile Is Saved
 
-### target_market
+The wizard creates two files:
 
-The geographic area you're searching in. Used for location matching on job listings.
+- **Profile:** `~/.job-radar/profile.json` (your skills, titles, preferences)
+- **Config:** `~/.job-radar/config.json` (search preferences like min score)
 
-```json
-"target_market": "Chicago, IL"
-```
+On macOS/Linux, `~` means your home directory.
+On Windows, it's typically `C:\Users\YourName\.job-radar\`
 
-### domain_expertise
+### Editing Your Profile Later
 
-Industries you have experience in. Jobs in these industries get a small scoring boost.
+To update your profile:
 
-```json
-"domain_expertise": [
-    "healthcare",
-    "finance",
-    "insurance"
-]
-```
+1. Delete or rename `~/.job-radar/profile.json`
+2. Run Job Radar again
+3. The wizard will run and let you enter new values
 
-### certifications
+Or, if you're comfortable with JSON, edit `~/.job-radar/profile.json` directly in a text editor.
 
-Any professional certifications you hold. Stored in your profile for reference.
+## Manual Profile Creation (Advanced)
 
-```json
-"certifications": ["PMP", "CBAP"]
-```
+If you prefer to create profiles manually or need multiple profiles:
 
-## Filtering Fields
+1. Copy the template from the repository:
+   ```bash
+   cp profiles/_template.json my-profile.json
+   ```
 
-These help cut out jobs you'd never want.
+2. Edit the JSON file with your information
 
-### comp_floor
+3. Use it with the `--profile` flag:
+   ```bash
+   job-radar --profile my-profile.json
+   ```
 
-The lowest annual salary you'd accept, in dollars. Jobs that list a salary below this get penalized in scoring. Set to `null` to skip salary filtering.
-
-```json
-"comp_floor": 90000
-```
-
-### dealbreakers
-
-Keywords that automatically disqualify a job. If any of these appear in a job's title, description, or company name, that job is removed from results entirely. Case-insensitive.
-
-```json
-"dealbreakers": [
-    "clearance required",
-    "C++",
-    "onsite only"
-]
-```
-
-Be specific — `"C++"` will exclude any listing that mentions C++.
-
-## Optional Fields
-
-### highlights
-
-Your 2-3 best accomplishments. When a top-scoring job matches skills mentioned in your highlights, they show up as suggested talking points in the report.
-
-```json
-"highlights": [
-    "Led UAT for a $2M ERP migration covering 12 business units",
-    "Reduced requirements gathering cycle time by 35% using structured templates"
-]
-```
-
-### languages
-
-Spoken languages.
-
-```json
-"languages": ["English", "Spanish"]
-```
-
-## Complete Example
-
-Here's a filled-out profile for a business analyst:
-
-```json
-{
-    "name": "Jane Smith",
-    "level": "senior",
-    "years_experience": 8,
-    "target_titles": [
-        "Business Analyst",
-        "Senior Business Analyst",
-        "Product Analyst",
-        "Requirements Analyst"
-    ],
-    "core_skills": [
-        "SQL",
-        "Jira",
-        "Agile",
-        "Requirements Elicitation",
-        "UAT"
-    ],
-    "secondary_skills": [
-        "Python",
-        "Tableau",
-        "Confluence",
-        "Power BI",
-        "Scrum"
-    ],
-    "certifications": ["CBAP"],
-    "domain_expertise": [
-        "healthcare",
-        "finance"
-    ],
-    "location": "Chicago, IL",
-    "arrangement": ["remote", "hybrid"],
-    "target_market": "Chicago, IL",
-    "comp_floor": 90000,
-    "dealbreakers": ["clearance required"],
-    "languages": ["English"],
-    "highlights": [
-        "Led UAT for a $2M ERP migration covering 12 business units",
-        "Reduced requirements gathering cycle time by 35% using structured templates"
-    ]
-}
-```
-
-## Tips
-
-- **core_skills** — Less is more. 5-7 focused skills score better than 15 generic ones.
-- **target_titles** — Put your ideal title first. The order matters for search queries.
-- **dealbreakers** — Start with none and add them after your first run if you're seeing a lot of irrelevant results.
-- **comp_floor** — If you're not sure, leave it as `null`. You can always add it later.
+See the [Command Reference](Command-Reference) for all available profile fields and options.
 
 ## What's Next
 
-Head to **[Running Your First Search](Running-Your-First-Search)** to try it out.
+Head to **[Running Your First Search](Running-Your-First-Search)** to see how to launch a search and view your results.
