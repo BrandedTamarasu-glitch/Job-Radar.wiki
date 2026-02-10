@@ -45,26 +45,27 @@ tar -xzf job-radar-vX.X.X-linux.tar.gz
 
 **macOS:**
 
-macOS will block the app because it's unsigned. Choose **either** method to bypass Gatekeeper:
+Job Radar is a command-line tool that runs in Terminal. Follow these steps:
 
-**Method 1: Remove quarantine attribute (recommended)**
+1. **Remove quarantine attribute** (required for unsigned apps):
+   ```bash
+   xattr -d com.apple.quarantine /Applications/JobRadar.app
+   ```
 
-Open Terminal and run:
-```bash
-xattr -d com.apple.quarantine /Applications/JobRadar.app
-```
+2. **Run from Terminal**:
+   ```bash
+   /Applications/JobRadar.app/Contents/MacOS/JobRadar
+   ```
 
-Then double-click the app normally. The wizard will launch.
+   The interactive setup wizard will launch in your terminal.
 
-**Method 2: Right-click → Open**
+3. **Optional: Create an alias** for easier access:
+   ```bash
+   echo 'alias job-radar="/Applications/JobRadar.app/Contents/MacOS/JobRadar"' >> ~/.zshrc
+   source ~/.zshrc
+   ```
 
-1. Right-click (or Control+click) `JobRadar.app` in Applications
-2. Select "Open" from the menu
-3. If you see only "Move to Trash" and "Cancel", close the dialog
-4. Right-click → Open **again** - this time you'll see an "Open" button
-5. Click "Open" to launch the wizard
-
-After first successful launch, the app will open normally going forward.
+   After this, you can just type `job-radar` to run it.
 
 **Linux:**
 ```bash
