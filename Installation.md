@@ -44,9 +44,27 @@ tar -xzf job-radar-vX.X.X-linux.tar.gz
 3. The interactive setup wizard will launch
 
 **macOS:**
-1. Right-click `JobRadar.app` and select "Open" (required on first launch only)
-2. Click "Open" in the security dialog
-3. The interactive setup wizard will launch
+
+macOS will block the app because it's unsigned. Choose **either** method to bypass Gatekeeper:
+
+**Method 1: Remove quarantine attribute (recommended)**
+
+Open Terminal and run:
+```bash
+xattr -d com.apple.quarantine /Applications/JobRadar.app
+```
+
+Then double-click the app normally. The wizard will launch.
+
+**Method 2: Right-click → Open**
+
+1. Right-click (or Control+click) `JobRadar.app` in Applications
+2. Select "Open" from the menu
+3. If you see only "Move to Trash" and "Cancel", close the dialog
+4. Right-click → Open **again** - this time you'll see an "Open" button
+5. Click "Open" to launch the wizard
+
+After first successful launch, the app will open normally going forward.
 
 **Linux:**
 ```bash
