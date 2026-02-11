@@ -4,25 +4,31 @@ Every option available when running Job Radar.
 
 ## Basic Usage
 
+After completing the setup wizard on first run, just launch the app:
+
 ```bash
-job-radar --profile profiles/your_name.json
+job-radar
 ```
+
+The app uses your saved profile from `~/.job-radar/profile.json` automatically.
 
 You can also run it as a Python module:
 
 ```bash
-python -m job_radar --profile profiles/your_name.json
+python -m job_radar
 ```
 
 ## All Options
 
-### --profile PATH (required)
+### --profile PATH
 
-Path to your profile JSON file. This is the only required option.
+Path to a specific profile JSON file. Optional — defaults to `~/.job-radar/profile.json` created by the wizard.
 
 ```bash
 job-radar --profile profiles/jane.json
 ```
+
+Use this to maintain multiple profiles or test different configurations.
 
 ### --dry-run
 
@@ -95,21 +101,90 @@ job-radar --profile profiles/jane.json -v
 Change where the report is saved. Default is `results/`.
 
 ```bash
-job-radar --profile profiles/jane.json --output my-reports/
+job-radar --output my-reports/
+```
+
+### --setup-apis
+
+Interactive wizard to configure API credentials for Adzuna and Authentic Jobs. Guides you through obtaining API keys and saves them to `~/.job-radar/.env`.
+
+```bash
+job-radar --setup-apis
+```
+
+**Optional:** Job Radar works without API credentials using the 4 scraper-based sources (Dice, HN Hiring, RemoteOK, WWR). API credentials add Adzuna and Authentic Jobs results.
+
+### --test-apis
+
+Test your configured API credentials to verify they're working correctly.
+
+```bash
+job-radar --test-apis
+```
+
+Returns success/failure for each configured API source.
+
+### --config PATH
+
+Path to a specific config file. Optional — defaults to `~/.job-radar/config.json`.
+
+```bash
+job-radar --config my-config.json
+```
+
+### --validate-profile PATH
+
+Validate a profile JSON file without running a search. Checks for required fields, correct types, and valid values.
+
+```bash
+job-radar --validate-profile profiles/jane.json
+```
+
+### --no-wizard
+
+Skip the setup wizard even if no profile exists. Used for automated testing and CI environments.
+
+```bash
+job-radar --no-wizard
+```
+
+### --version
+
+Show the installed version number and exit.
+
+```bash
+job-radar --version
+```
+
+### --no-open
+
+Don't automatically open the HTML report in your browser after generation. Useful for headless environments or automated scripts.
+
+```bash
+job-radar --no-open
 ```
 
 ## Common Combinations
 
 ```bash
-# Daily morning search — only new, strong matches, auto-open
-job-radar --profile profiles/jane.json --new-only --min-score 3.5 --open
+# Daily morning search — only new, strong matches (uses saved profile)
+job-radar --new-only --min-score 3.5
 
 # First-time search — fresh data, see everything
-job-radar --profile profiles/jane.json --no-cache
+job-radar --no-cache
 
 # Quick check — what would be searched
-job-radar --profile profiles/jane.json --dry-run
+job-radar --dry-run
 
 # Specific date range with debug info
-job-radar --profile profiles/jane.json --from 2026-02-01 --to 2026-02-03 -v
+job-radar --from 2026-02-01 --to 2026-02-03 -v
+
+# Set up API credentials for Adzuna and Authentic Jobs
+job-radar --setup-apis
+
+# Test API credentials
+job-radar --test-apis
+
+# Use a different profile temporarily
+job-radar --profile profiles/senior-roles.json
 ```
