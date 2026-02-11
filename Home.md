@@ -8,12 +8,14 @@ It searches jobs posted in the last 24-48 hours by default, so you always see fr
 
 ## What It Does
 
-1. **Searches 4 job boards at once** — Dice, Hacker News Hiring, RemoteOK, and We Work Remotely
-2. **Interactive setup wizard** — walks you through creating your profile on first run (no manual file editing)
-3. **Scores every listing 1.0 to 5.0** based on how well it matches your skills, preferred titles, seniority level, location preferences, and more
-4. **Tracks what you've already seen** so repeat runs only highlight new jobs
-5. **Generates dual-format reports** — Bootstrap-styled HTML (auto-opens in browser) and Markdown
-6. **Manual search links** — includes links to check Indeed, LinkedIn, and Glassdoor for each query
+1. **Searches 6 API sources + 3 manual URLs** — Dice, Hacker News Hiring, RemoteOK, We Work Remotely, Adzuna, Authentic Jobs (APIs) + Wellfound, Indeed, LinkedIn (manual search URLs)
+2. **PDF resume import** — upload your resume during setup to auto-extract name, skills, titles, and experience
+3. **Interactive setup wizard** — walks you through creating your profile on first run with optional PDF upload (no manual file editing)
+4. **Scores every listing 1.0 to 5.0** based on how well it matches your skills, preferred titles, seniority level, location preferences, and more
+5. **Cross-source deduplication** — automatically detects and merges duplicate listings across different job boards
+6. **Tracks what you've already seen** so repeat runs only highlight new jobs
+7. **Generates dual-format reports** — Bootstrap-styled HTML (auto-opens in browser) and Markdown
+8. **Manual search links** — includes Wellfound, Indeed, and LinkedIn search URLs for each query
 
 ## Getting Started
 
@@ -28,13 +30,15 @@ If you're new, follow these pages in order:
 - **[How Scoring Works](How-Scoring-Works)** — Detailed breakdown of how jobs get scored
 - **[Command Reference](Command-Reference)** — Every flag and option explained
 - **[Troubleshooting](Troubleshooting)** — Common problems and how to fix them
+- **[Uninstalling](Uninstalling)** — Complete removal instructions for all platforms
 - **[For Developers](For-Developers)** — Running from source, tests, contributing
 
-## What's New in v1.1
+## What's New in v1.2.0
 
-- **Standalone executables** for Windows, macOS, and Linux (no Python installation required)
-- **Interactive setup wizard** guides you through profile creation with examples and validation
-- **HTML reports with Bootstrap 5** styling and dark mode support
-- **Auto-open in browser** after search completes (configurable)
-- **Friendly UX** with progress indicators, helpful error messages, and graceful Ctrl+C handling
-- **Automated distribution** via GitHub Actions (tag-triggered builds for all platforms)
+- **6 API sources** — Adzuna and Authentic Jobs integration with optional API keys
+- **PDF resume import** — upload your resume during wizard setup to auto-extract profile fields
+- **Cross-source deduplication** — automatically merges duplicate listings across job boards (85% similarity threshold)
+- **Wellfound manual URLs** — startup-focused search links with remote/location support
+- **Secure credential management** — API keys stored in `.env` file (gitignored)
+- **SQLite rate limiting** — prevents API bans with cross-restart persistence
+- **284 tests** — comprehensive test coverage for all features

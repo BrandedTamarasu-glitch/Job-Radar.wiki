@@ -4,9 +4,34 @@ Your profile tells Job Radar what kind of jobs you're looking for. It's used to 
 
 **New in v1.1:** The interactive setup wizard walks you through creating your profile — no manual file editing required!
 
+**New in v1.2.0:** Upload your PDF resume to auto-extract name, skills, titles, and years of experience!
+
 ## First-Run Wizard
 
 When you launch Job Radar for the first time, you'll see an interactive wizard that guides you through each field with examples and validation.
+
+### Step 1: Choose Your Setup Method
+
+The wizard first asks how you'd like to provide your information:
+
+- **Upload PDF resume** (recommended) — Automatically extracts name, skills, job titles, and years of experience from your resume
+- **Fill manually** — Guided prompts for each field with examples
+
+**PDF upload advantages:**
+- Faster setup (no manual typing)
+- Reduces typos and errors
+- Pre-fills fields you can edit before saving
+- Supports international names with UTF-8 (accents, non-English characters)
+
+**What gets extracted from your PDF:**
+- Name (from header)
+- Years of experience (calculated from work history dates)
+- Job titles (from work experience section)
+- Skills (from technical skills, tools, languages sections)
+
+> **Note:** PDF extraction is a best-effort process. The wizard shows you what was extracted and lets you edit any field before saving. Always review the extracted data!
+
+If you don't have a PDF resume or prefer manual entry, choose "Fill manually" and skip to the field reference below.
 
 ### What You'll Be Asked
 
