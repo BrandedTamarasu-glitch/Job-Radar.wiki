@@ -148,6 +148,20 @@ Skip the setup wizard even if no profile exists. Used for automated testing and 
 job-radar --no-wizard
 ```
 
+### --no-color
+
+Disable all terminal color output. Useful for screen readers, piping output to files, or terminals that don't support ANSI codes.
+
+```bash
+job-radar --no-color
+```
+
+You can also set the `NO_COLOR` environment variable (per the [no-color.org](https://no-color.org/) standard):
+
+```bash
+NO_COLOR=1 job-radar
+```
+
 ### --version
 
 Show the installed version number and exit.
@@ -187,4 +201,23 @@ job-radar --test-apis
 
 # Use a different profile temporarily
 job-radar --profile profiles/senior-roles.json
+
+# Disable terminal colors for screen readers
+job-radar --no-color
+
+# Or use the NO_COLOR environment variable
+NO_COLOR=1 job-radar --new-only
 ```
+
+## Keyboard Shortcuts (HTML Report)
+
+When viewing the HTML report in your browser:
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Navigate between interactive elements (first Tab reveals skip link) |
+| `Enter` | Activate focused button or link |
+| `C` | Copy URL of the currently focused job |
+| `A` | Copy all recommended job URLs (score ≥3.5) |
+
+Shortcuts only work when focus is not inside a text input. Standard browser shortcuts (Ctrl+C, etc.) are not intercepted.

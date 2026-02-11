@@ -1,6 +1,6 @@
 # Understanding Your Results
 
-After running a search, Job Radar generates a Markdown report in the `results/` folder. Here's how to read it.
+After running a search, Job Radar generates an HTML report (auto-opens in your browser) and a Markdown report in the `results/` folder. Here's how to read them.
 
 ## Score Ratings
 
@@ -39,9 +39,34 @@ Jobs scoring 3.5 or above get a detailed breakdown:
 - **Response likelihood:** How likely you are to hear back (higher for staffing firms, direct email apply, and small companies)
 - **Talking points:** If you added highlights to your profile, relevant ones show up here as cover letter suggestions
 
+### Copying Job URLs
+
+Every job listing has a **Copy URL** button for quick clipboard access. You can also:
+
+- Click **Copy All Recommended URLs** above the recommended section to batch-copy all high-scoring job URLs (separated by newlines)
+- Press `C` to copy the URL of the currently focused job
+- Press `A` to copy all recommended URLs at once
+
+A toast notification confirms each copy action. These shortcuts work with both the `file://` protocol (local HTML files) and web servers.
+
+### Application Status Tracking
+
+Each job card and table row has a **status dropdown** where you can mark jobs as:
+
+| Status | Badge Color | Meaning |
+|--------|-------------|---------|
+| Applied | Green | You've submitted an application |
+| Interviewing | Blue | You're in the interview process |
+| Rejected | Red | Application was declined |
+| Offer | Yellow | You received an offer |
+
+Statuses persist across browser refreshes via localStorage. When you generate a new report, previously tracked statuses are embedded in the HTML so they appear automatically.
+
+Use the **Export Status Updates** button to download your application statuses as a JSON file for external tracking tools.
+
 ### All Results Table
 
-Below the detailed section is a table of every result, sorted by score. This gives you a quick scan of everything found. Columns include score, new/seen status, title, company, salary, type, location, and a link to the listing.
+Below the detailed section is a table of every result, sorted by score. This gives you a quick scan of everything found. Columns include score, new/seen status, title, company, salary, type, location, status, and a link to the listing.
 
 ### Manual Check URLs
 
@@ -78,6 +103,15 @@ This helps you track how productive your daily searches are.
 - **Use dealbreakers** — Getting spammed with jobs requiring a security clearance or a skill you don't have? Add it to `dealbreakers`.
 - **Check manual URLs** — Indeed and LinkedIn have the largest job databases but block automated searches. The manual URLs in your report are pre-filled with your search criteria — just click and browse.
 - **Use --min-score 3.5** — If you're overwhelmed by results, only look at recommended matches.
+
+## Accessibility
+
+HTML reports are WCAG 2.1 Level AA compliant:
+
+- **Skip navigation** — Press Tab once to reveal a "Skip to main content" link
+- **Screen reader support** — ARIA landmarks, accessible tables, and contextual badge text (scores read as "Score 4.2 out of 5.0")
+- **Keyboard navigation** — Every interactive element has a visible focus indicator
+- **High contrast** — All text meets 4.5:1 minimum contrast ratio
 
 ## What's Next
 

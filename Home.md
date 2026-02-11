@@ -8,7 +8,7 @@ It searches jobs posted in the last 24-48 hours by default, so you always see fr
 
 ## What It Does
 
-1. **Searches 6 API sources + 3 manual URLs** — Dice, Hacker News Hiring, RemoteOK, We Work Remotely, Adzuna, Authentic Jobs (APIs) + Wellfound, Indeed, LinkedIn (manual search URLs)
+1. **Searches 6 API sources + 4 manual URLs** — Dice, Hacker News Hiring, RemoteOK, We Work Remotely, Adzuna, Authentic Jobs (APIs) + Wellfound, Indeed, LinkedIn, Glassdoor (manual search URLs)
 2. **PDF resume import** — upload your resume during setup to auto-extract name, skills, titles, and experience
 3. **Interactive setup wizard** — walks you through creating your profile on first run with optional PDF upload (no manual file editing)
 4. **Scores every listing 1.0 to 5.0** based on how well it matches your skills, preferred titles, seniority level, location preferences, and more
@@ -33,12 +33,13 @@ If you're new, follow these pages in order:
 - **[Uninstalling](Uninstalling)** — Complete removal instructions for all platforms
 - **[For Developers](For-Developers)** — Running from source, tests, contributing
 
-## What's New in v1.2.0
+## What's New in v1.3.0
 
-- **6 API sources** — Adzuna and Authentic Jobs integration with optional API keys
-- **PDF resume import** — upload your resume during wizard setup to auto-extract profile fields
-- **Cross-source deduplication** — automatically merges duplicate listings across job boards (85% similarity threshold)
-- **Wellfound manual URLs** — startup-focused search links with remote/location support
-- **Secure credential management** — API keys stored in `.env` file (gitignored)
-- **SQLite rate limiting** — prevents API bans with cross-restart persistence
-- **284 tests** — comprehensive test coverage for all features
+- **One-click copy buttons** — Copy URL button on every job listing, plus "Copy All Recommended" for batch copying
+- **Keyboard shortcuts** — Press `C` to copy focused job URL, `A` to copy all recommended URLs
+- **Application status tracking** — Mark jobs as Applied, Interviewing, Rejected, or Offer with persistent color-coded badges
+- **Status sync** — Application statuses survive browser refreshes and carry across report sessions via localStorage
+- **JSON export** — Download your application statuses for external tracking tools
+- **WCAG 2.1 Level AA accessibility** — Skip navigation, ARIA landmarks, accessible tables, screen reader badge context, focus indicators, 4.5:1 contrast compliance
+- **NO_COLOR support** — `NO_COLOR=1` env var and `--no-color` CLI flag disable terminal colors
+- **300+ tests** — comprehensive test coverage including accessibility verification
