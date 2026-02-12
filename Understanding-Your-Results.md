@@ -26,6 +26,24 @@ At the top of every report you'll see:
 - Sources that were searched
 - Date range that was filtered
 
+### Visual Hierarchy & Color Coding
+
+Reports use a semantic color system to help you scan results quickly:
+
+| Score Range | Tier Color | Visual Treatment |
+|-------------|------------|------------------|
+| **4.0 - 5.0** | Green | Hero section at top with elevated cards, multi-layer shadows, and "Top Match" badges |
+| **3.5 - 3.9** | Cyan | Standard cards in recommended section |
+| **2.8 - 3.4** | Indigo | Listed in results table |
+| **Below 2.8** | Gray | Filtered out (not shown by default) |
+
+**Hero Jobs (4.0+)** appear in a special section at the top of your report with:
+- Distinct visual elevation (borders and shadows)
+- Prominent "Top Match" badge
+- Full job details visible immediately
+
+The color system also uses non-color indicators (border thickness, icons) so colorblind users can distinguish tiers.
+
 ### Recommended Roles
 
 Jobs scoring 3.5 or above get a detailed breakdown:
@@ -64,9 +82,57 @@ Statuses persist across browser refreshes via localStorage. When you generate a 
 
 Use the **Export Status Updates** button to download your application statuses as a JSON file for external tracking tools.
 
+### Filtering Results
+
+Use the filter controls at the top of your report to hide jobs by application status:
+
+- **Hide Applied** — Hide jobs you've already applied to
+- **Hide Rejected** — Hide jobs that declined your application
+- **Hide Interviewing** — Hide jobs currently in the interview process
+- **Hide Offer** — Hide jobs where you received an offer
+- **Show All** — Clear all filters and show everything
+
+Filter state persists across browser sessions, and the visible job count updates with screen reader announcements. Only visible jobs are included when you export to CSV.
+
+### Exporting to CSV
+
+Click the **Export CSV** button to download all visible job results as a spreadsheet file. The CSV export:
+
+- Includes all 11 columns (Rank, Score, New, Status, Title, Company, Salary, Type, Location, Snippet, URL)
+- Uses UTF-8 encoding with BOM for Excel compatibility on Windows
+- Properly escapes commas and quotes (RFC 4180 compliant)
+- Protects against formula injection attacks
+- Respects your current filter state (only exports visible jobs)
+
+Use this to track applications in Excel, Google Sheets, or import into your ATS/CRM.
+
 ### All Results Table
 
 Below the detailed section is a table of every result, sorted by score. This gives you a quick scan of everything found. Columns include score, new/seen status, title, company, salary, type, location, status, and a link to the listing.
+
+### Responsive Design
+
+Reports adapt to your screen size:
+
+**Desktop (≥992px):** Full 11-column table with all job data visible
+
+**Tablet (<992px):** Reduced to 7 core columns (Rank, Score, Title, Company, Location, Status, Link) for easier reading on smaller screens
+
+**Mobile (<768px):** Stacked card layout showing all 11 columns in a vertical format with labeled fields. ARIA roles are restored via JavaScript so screen readers still announce table structure.
+
+All interactive elements (copy buttons, status dropdowns, filter controls) remain accessible on mobile devices with appropriate touch target sizing.
+
+### Printing Your Report
+
+Reports include a print-optimized stylesheet for offline review:
+
+- Press Cmd+P (macOS) or Ctrl+P (Windows/Linux) to open print preview
+- Score tier colors are preserved in print output (green/cyan/indigo)
+- Interactive elements (buttons, filters, dropdowns) are hidden in print
+- Hero job shadows are removed for cleaner appearance
+- Job entries won't split across page breaks
+
+Print the report to PDF for sharing with recruiters or keeping offline records.
 
 ### Manual Check URLs
 
