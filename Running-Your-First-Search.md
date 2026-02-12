@@ -7,6 +7,12 @@ Once you've [installed Job Radar](Installation) and [set up your profile](Settin
 Before fetching real data, run a dry run to make sure your profile generates sensible search queries:
 
 ```bash
+job-radar --dry-run
+```
+
+If you need to use a profile other than the default `~/.job-radar/profile.json`, pass it with `--profile`:
+
+```bash
 job-radar --profile profiles/your_name.json --dry-run
 ```
 
@@ -42,14 +48,14 @@ This shows you exactly which job boards will be searched and what queries will b
 When you're happy with the queries, run it for real:
 
 ```bash
-job-radar --profile profiles/your_name.json
+job-radar
 ```
 
 The search takes about 15-30 seconds depending on your internet connection. You'll see progress as it goes through 5 steps:
 
 ### What's Happening
 
-**Step 1: Fetching** — Job Radar searches all 4 job boards at the same time (in parallel). You'll see a progress counter as each query finishes.
+**Step 1: Fetching** — Job Radar searches all 6 automated sources at the same time (in parallel): Dice, HN Hiring, RemoteOK, We Work Remotely, Adzuna, and Authentic Jobs. (Adzuna and Authentic Jobs require API keys — run `job-radar --setup-apis` to configure them.) You'll also get pre-built search URLs for 4 manual sources (Wellfound, Indeed, LinkedIn, Glassdoor). You'll see a progress counter as each query finishes.
 
 **Step 2: Date Filtering** — Results are filtered to only include jobs posted in the last 48 hours (by default). This is how you avoid scrolling through stale listings.
 
@@ -57,7 +63,7 @@ The search takes about 15-30 seconds depending on your internet connection. You'
 
 **Step 4: Tracking** — Job Radar checks which jobs you've seen before (from previous runs) and marks new ones. This is what makes daily searches useful — you only look at what's new.
 
-**Step 5: Report** — A Markdown report is generated in the `results/` folder with everything ranked.
+**Step 5: Report** — An HTML report is generated in the `results/` folder with everything ranked and auto-opens in your default browser. A Markdown version is also saved alongside it.
 
 ### Example Output
 
@@ -84,7 +90,7 @@ Step 5: Generating report...
   Recommended (3.5+): 8
   Strong (4.0+):      2
   Dealbreakers:       3
-  Report saved to:    results/jane_smith_2026-02-06.md
+  Report saved to:    results/jane_smith_2026-02-06.html
 
   Top results:
     [4.1/5.0] Senior Business Analyst — Acme Corp (Remote) [NEW]
@@ -92,27 +98,36 @@ Step 5: Generating report...
     [3.8/5.0] Product Analyst — TechFirm (Remote) [NEW]
 
   Manual check URLs generated: 12
-  Open the report for full details: results/jane_smith_2026-02-06.md
+  Opening report in browser...
 ```
 
 ## Opening the Report
 
-The report is saved as a Markdown file. You can open it in any text editor, or if you want it to open automatically:
+The HTML report auto-opens in your default browser after every search. To suppress this (e.g., for headless or scripted environments), use:
 
 ```bash
-job-radar --profile profiles/your_name.json --open
+job-radar --no-open
 ```
 
-The `--open` flag opens the report in your default application right after it's generated.
+A Markdown version of the report is also saved in the same directory for offline reference or piping to other tools.
+
+The HTML report includes interactive features to help you work through your results:
+
+- **Hero jobs section** — Top matches (4.0+) appear in an elevated section at the top with "Top Match" badges
+- **Copy buttons** — Copy a single job URL or batch-copy all recommended URLs
+- **Status tracking** — Mark jobs as Applied, Interviewing, Rejected, or Offer (persists across sessions)
+- **Status filtering** — Hide jobs by application status
+- **CSV export** — Download visible results as a spreadsheet
+- **Keyboard shortcuts** — `C` to copy focused URL, `A` to copy all recommended
 
 ## Running It Again Tomorrow
 
-The next time you run the same command, Job Radar remembers what you've already seen. New listings show up as `[NEW]` and previously seen ones are marked accordingly.
+The next time you run `job-radar`, it shows a profile preview with your current settings before the search begins (use `--no-wizard` to suppress this). Job Radar remembers what you've already seen. New listings show up as `[NEW]` and previously seen ones are marked accordingly.
 
 To only see new jobs and skip everything you've already reviewed:
 
 ```bash
-job-radar --profile profiles/your_name.json --new-only
+job-radar --new-only
 ```
 
 ## What's Next

@@ -2,6 +2,8 @@
 
 This guide walks you through getting Job Radar running on your computer. **No Python installation required** — just download the executable for your platform.
 
+> **Current version:** v1.5.0 — see the [Changelog](https://github.com/BrandedTamarasu-glitch/Job-Radar/blob/main/CHANGELOG.md) for what's new.
+
 ## Step 1: Download
 
 Go to the [GitHub Releases page](https://github.com/BrandedTamarasu-glitch/Job-Radar/releases/latest) and download the file for your operating system:
@@ -82,6 +84,8 @@ chmod +x job-radar
 
 On first launch, the interactive wizard will guide you through setting up your profile. See **[Running Your First Search](Running-Your-First-Search)** for what to expect.
 
+On subsequent launches, Job Radar shows a profile preview with your current settings before the search begins, so you can confirm everything looks right.
+
 ## For Developers
 
 If you're a developer who wants to run from source instead:
@@ -91,5 +95,7 @@ If you're a developer who wants to run from source instead:
 3. Run: `python -m job_radar`
 
 **Requirements:** Python 3.10+ (macOS, Linux, or Windows)
+
+**Key dependencies:** requests, beautifulsoup4, tabulate, pdfplumber, rapidfuzz, questionary (all installed automatically via `pip install -e .`)
 
 See the [For Developers](For-Developers) page for more details on running tests and building executables.

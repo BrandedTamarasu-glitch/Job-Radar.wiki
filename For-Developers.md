@@ -1,0 +1,139 @@
+# For Developers
+
+This page covers running Job Radar from source, the test suite, building standalone executables, project structure, and customization points.
+
+## Running from Source
+
+Clone the repository and install in development mode:
+
+```bash
+git clone https://github.com/BrandedTamarasu-glitch/Job-Radar.git
+cd Job-Radar
+pip install -e .
+python -m job_radar
+```
+
+**Requirements:** Python 3.10+ (macOS, Linux, or Windows)
+
+The `-e` flag installs the package in editable mode, so changes to source files take effect immediately without reinstalling.
+
+## Dependencies
+
+Key runtime dependencies (defined in `pyproject.toml`):
+
+| Package | Purpose |
+|---|---|
+| `requests` | HTTP requests to job board APIs and scrapers |
+| `beautifulsoup4` | HTML parsing for Dice, HN Hiring, and WWR scrapers |
+| `questionary` | Interactive terminal prompts for the setup wizard and profile editor |
+| `tabulate` | Formatted table output for profile display and terminal reports |
+| `pdfplumber` | PDF resume parsing for skill and title extraction |
+| `rapidfuzz` | Fuzzy string matching for cross-source deduplication |
+| `pyrate-limiter` | Rate limiting for API sources (Adzuna, Authentic Jobs) |
+| `python-dotenv` | Environment variable loading for API credentials |
+
+Dev dependencies:
+
+| Package | Purpose |
+|---|---|
+| `pytest` | Test runner |
+| `pytest-mock` | Mock/patch utilities for unit tests |
+
+## Running Tests
+
+The project includes 450+ automated tests organized by module:
+
+| Test File | Count | What It Covers |
+|---|---|---|
+| Scoring functions | 37 | All `_score_*` functions with parametrized edge cases |
+| Tracker functions | 11 | Deduplication and stats aggregation with tmp_path isolation |
+| Config module | 23 | Config file parsing, CLI override, defaults, validation |
+| Wizard | 38 | Setup flow, PDF integration, navigation, error handling |
+| API integration | 45 | Adzuna/Authentic Jobs mappers, rate limiting, deduplication |
+| PDF parser | 34 | Extraction, validation, Unicode support, error handling |
+| Report generation | 34 | HTML/Markdown output, clipboard UI, status tracking, accessibility |
+| UX polish | 68 | Banner, help text, progress messages, error handling |
+| Profile manager | 22 | Atomic writes, backups, rotation, schema migration, validation |
+| Profile display | 16 | Formatted output, field filtering, NO_COLOR compliance |
+| Profile editor | 23 | Field menu, diff preview, editing, validator reuse |
+| CLI update flags | 40 | Validators, handlers, mutual exclusion, integration |
+
+### Commands
+
+```bash
+# Install dev dependencies
+pip install pytest pytest-mock
+
+# Run all tests
+pytest tests/
+
+# Run with verbose output
+pytest tests/ -v
+
+# Run a specific test file
+pytest tests/test_scoring.py
+```
+
+## Building Executables
+
+For standalone distribution (no Python required on the target machine):
+
+```bash
+# Windows
+scripts\build.bat
+
+# macOS and Linux
+./scripts/build.sh
+```
+
+Build artifacts are created in the `dist/` directory. See the [Installation](Installation) page for details on how end users install the resulting executables.
+
+## Project Structure
+
+```
+Job-Radar/
+├── job_radar/              # Python package
+│   ├── __init__.py         # Package version
+│   ├── __main__.py         # python -m job_radar entry point
+│   ├── search.py           # CLI entry point (job-radar command)
+│   ├── sources.py          # Dice + HN Hiring + RemoteOK + WWR fetchers
+│   ├── api_sources.py      # Adzuna + Authentic Jobs API fetchers
+│   ├── scoring.py          # Weighted scoring engine with word-boundary matching
+│   ├── report.py           # HTML + Markdown report generator
+│   ├── tracker.py          # Cross-run dedup, stats, application tracking
+│   ├── cache.py            # HTTP caching and retry-with-backoff layer
+│   ├── config.py           # Config file loading (~/.job-radar/config.json)
+│   ├── wizard.py           # Interactive first-run setup wizard
+│   ├── profile_manager.py  # Centralized profile I/O (atomic writes, backups, validation)
+│   ├── profile_display.py  # Formatted profile preview (tabulate tables)
+│   ├── profile_editor.py   # Interactive profile field editor
+│   ├── paths.py            # Path resolution for data, backup, and config dirs
+│   ├── pdf_parser.py       # PDF resume parser (pdfplumber)
+│   ├── dedup.py            # Cross-source fuzzy deduplication (rapidfuzz)
+│   ├── rate_limiter.py     # SQLite-backed API rate limiting
+│   ├── deps.py             # OS detection utility
+│   └── staffing_firms.py   # Known staffing firm list for response scoring
+├── tests/                  # 452 automated tests
+├── scripts/                # Build scripts for standalone executables
+├── results/                # Generated reports (auto-created)
+│   └── tracker.json        # Cross-run dedup and stats
+├── .cache/                 # HTTP response cache (auto-created)
+├── pyproject.toml          # Package metadata and dependencies
+├── README.md               # Quick-start guide and command reference
+├── CHANGELOG.md            # Version history and release notes
+└── WORKFLOW.md             # Full documentation and workflow details
+```
+
+## Customization
+
+### Adding Skill Variants
+
+If your skills have abbreviations or alternate names (for example, "P2P" for "Procure-to-Pay"), add them to the `_SKILL_VARIANTS` dict in `job_radar/scoring.py` to improve matching. Short skills (2 characters or fewer) and known ambiguous terms automatically use word-boundary matching to prevent false positives.
+
+### Adding Staffing Firms
+
+Add known staffing and consulting firm names to the list in `job_radar/staffing_firms.py`. Staffing firms receive a response likelihood boost during scoring because they are incentivized to place candidates quickly.
+
+### Adding HN Hiring Technology Slugs
+
+HN Hiring uses specific lowercase slugs for technology filters. If your skills are not being searched on HN Hiring, add mappings to the `_HN_SKILL_SLUGS` dict in `job_radar/sources.py`. Each key should be the skill name as it appears in your profile, and the value should be the slug used by hnhiring.com.

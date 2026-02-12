@@ -13,7 +13,7 @@ Every job gets a score from 1.0 to 5.0. Here's what the ranges mean:
 | **2.8 - 3.4** | Worth Reviewing | Might be a fit. Read the full listing before deciding. |
 | **Below 2.8** | Not shown | Filtered out by default. These are weak matches. |
 
-You can change the minimum score threshold with `--min-score`. For example, `--min-score 3.5` only shows recommended and strong matches.
+You can change the minimum score threshold with `--min-score`. For example, `--min-score 3.5` only shows recommended and strong matches. To persist the threshold for all future runs, use `--set-min-score 3.5`.
 
 ## The Report Sections
 
@@ -165,10 +165,10 @@ This helps you track how productive your daily searches are.
 ## Tips for Getting Better Results
 
 - **Run it daily** — New jobs are posted every day. Running once in the morning catches fresh listings.
-- **Refine your profile** — If you're getting too many weak matches, tighten up your `core_skills` and `target_titles`. If you're getting too few, broaden them.
+- **Refine your profile** — If you're getting too many weak matches, tighten up your `core_skills` and `target_titles`. If you're getting too few, broaden them. Use `--edit-profile` for interactive changes with diff preview, or `--update-skills` for quick scripted updates.
 - **Use dealbreakers** — Getting spammed with jobs requiring a security clearance or a skill you don't have? Add it to `dealbreakers`.
 - **Check manual URLs** — Indeed and LinkedIn have the largest job databases but block automated searches. The manual URLs in your report are pre-filled with your search criteria — just click and browse.
-- **Use --min-score 3.5** — If you're overwhelmed by results, only look at recommended matches.
+- **Use --min-score 3.5** — If you're overwhelmed by results, only look at recommended matches. Use `--set-min-score 3.5` to persist this threshold for all future runs.
 
 ## Accessibility
 

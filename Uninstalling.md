@@ -25,6 +25,7 @@ This guide covers complete removal of Job Radar from your system, including the 
 
 This folder contains:
 - `profile.json` — your job search profile
+- `profile.json.*.bak` — timestamped profile backups (e.g., `profile.json.2026-02-12T...bak`)
 - `config.json` — search preferences
 - `.env` — API credentials (if configured)
 - `seen_jobs.json` — tracking data for new-only mode
@@ -69,6 +70,7 @@ rm -rf ~/.job-radar
 
 This folder contains:
 - `profile.json` — your job search profile
+- `profile.json.*.bak` — timestamped profile backups (e.g., `profile.json.2026-02-12T...bak`)
 - `config.json` — search preferences
 - `.env` — API credentials (if configured)
 - `seen_jobs.json` — tracking data for new-only mode
@@ -128,6 +130,7 @@ rm -rf ~/.job-radar
 
 This folder contains:
 - `profile.json` — your job search profile
+- `profile.json.*.bak` — timestamped profile backups (e.g., `profile.json.2026-02-12T...bak`)
 - `config.json` — search preferences
 - `.env` — API credentials (if configured)
 - `seen_jobs.json` — tracking data for new-only mode
@@ -195,6 +198,7 @@ When you follow this guide, you'll remove:
 |------|----------|----------|
 | Application | Platform-specific | Executable files, dependencies |
 | Profile | `~/.job-radar/profile.json` | Skills, titles, preferences |
+| Profile Backups | `~/.job-radar/profile.json.*.bak` | Timestamped backups from profile edits (e.g., `profile.json.2026-02-12T...bak`) |
 | Config | `~/.job-radar/config.json` | Search settings, min score |
 | API Keys | `~/.job-radar/.env` | Adzuna/Authentic Jobs credentials |
 | Seen Jobs | `~/.job-radar/seen_jobs.json` | Job tracking for new-only mode |

@@ -132,6 +132,50 @@ Path to a specific config file. Optional — defaults to `~/.job-radar/config.js
 job-radar --config my-config.json
 ```
 
+## Profile Management
+
+These commands let you view and update your profile without running a search. All of them exit after completing their action.
+
+### --view-profile
+
+Display your current profile settings in a formatted table and exit.
+
+```bash
+job-radar --view-profile
+```
+
+### --edit-profile
+
+Launch the interactive profile editor. Presents a categorized field menu, shows a before/after diff preview for each change, and requires confirmation before saving.
+
+```bash
+job-radar --edit-profile
+```
+
+### --update-skills "a,b,c"
+
+Replace your skills list and exit. Comma-separated.
+
+```bash
+job-radar --update-skills "python,react,typescript"
+```
+
+### --set-min-score N
+
+Set the minimum score threshold (0.0-5.0) and exit.
+
+```bash
+job-radar --set-min-score 3.5
+```
+
+### --set-titles "a,b"
+
+Replace your target titles list and exit. Comma-separated.
+
+```bash
+job-radar --set-titles "Backend Developer,SRE"
+```
+
 ### --validate-profile PATH
 
 Validate a profile JSON file without running a search. Checks for required fields, correct types, and valid values.
@@ -140,9 +184,11 @@ Validate a profile JSON file without running a search. Checks for required field
 job-radar --validate-profile profiles/jane.json
 ```
 
+**Mutual exclusion:** Update flags (`--update-skills`, `--set-min-score`, `--set-titles`) cannot be combined with each other or with `--view-profile`/`--edit-profile`.
+
 ### --no-wizard
 
-Skip the setup wizard even if no profile exists. Used for automated testing and CI environments.
+Skip the setup wizard even if no profile exists, and suppress the startup profile preview on subsequent launches. Used for automated testing, CI environments, and scripted workflows.
 
 ```bash
 job-radar --no-wizard
@@ -207,6 +253,24 @@ job-radar --no-color
 
 # Or use the NO_COLOR environment variable
 NO_COLOR=1 job-radar --new-only
+
+# View your current profile before searching
+job-radar --view-profile
+
+# Interactively edit your profile with diff preview
+job-radar --edit-profile
+
+# Quick-update skills from the command line
+job-radar --update-skills "python,react,typescript"
+
+# Raise your minimum score threshold
+job-radar --set-min-score 3.5
+
+# Switch target titles
+job-radar --set-titles "Backend Developer,SRE"
+
+# Validate a profile file without running a search
+job-radar --validate-profile profiles/jane.json
 ```
 
 ## Keyboard Shortcuts (HTML Report)
@@ -221,3 +285,12 @@ When viewing the HTML report in your browser:
 | `A` | Copy all recommended job URLs (score ≥3.5) |
 
 Shortcuts only work when focus is not inside a text input. Standard browser shortcuts (Ctrl+C, etc.) are not intercepted.
+
+## Interactive Report Features
+
+The HTML report includes additional interactive features beyond keyboard shortcuts:
+
+- **Status tracking** — Mark jobs as Applied, Interviewing, Rejected, or Offer with color-coded badges. Statuses persist across browser sessions via localStorage and tracker.json.
+- **Status filtering** — Hide/show jobs by application status (Applied, Interviewing, Rejected, Offer) with persistent filter state.
+- **CSV export** — Download all visible job results as an Excel-compatible spreadsheet (UTF-8 BOM, RFC 4180 escaping, formula injection protection).
+- **Print stylesheet** — Press Cmd+P/Ctrl+P for clean offline output with preserved tier colors and hidden interactive chrome.

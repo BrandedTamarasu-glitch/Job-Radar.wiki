@@ -2,9 +2,7 @@
 
 Your profile tells Job Radar what kind of jobs you're looking for. It's used to decide which boards to search, what queries to run, and how to score the results.
 
-**New in v1.1:** The interactive setup wizard walks you through creating your profile — no manual file editing required!
-
-**New in v1.2.0:** Upload your PDF resume to auto-extract name, skills, titles, and years of experience!
+The interactive setup wizard walks you through creating your profile on first run — no manual file editing required. You can also upload your PDF resume to auto-extract name, skills, titles, and years of experience.
 
 ## First-Run Wizard
 
@@ -113,15 +111,52 @@ The wizard creates two files:
 On macOS/Linux, `~` means your home directory.
 On Windows, it's typically `C:\Users\YourName\.job-radar\`
 
-### Editing Your Profile Later
+### Profile Preview on Subsequent Launches
 
-To update your profile:
+After your first run, launching `job-radar` shows a formatted profile preview (name, skills, titles, experience, location, preferences) before the search begins. This lets you confirm your settings are correct without opening any files. Use `--no-wizard` to suppress the preview for scripted or automated runs.
 
-1. Delete or rename `~/.job-radar/profile.json`
-2. Run Job Radar again
-3. The wizard will run and let you enter new values
+### Managing Your Profile
 
-Or, if you're comfortable with JSON, edit `~/.job-radar/profile.json` directly in a text editor.
+You don't need to re-run the wizard or hand-edit JSON to change your profile. Job Radar provides several ways to view and update your settings, all of which exit without running a search.
+
+#### Viewing Your Profile
+
+```bash
+job-radar --view-profile
+```
+
+Displays your current profile settings in a formatted table (Identity, Skills, Preferences, Filters) and exits.
+
+#### Interactive Editor
+
+```bash
+job-radar --edit-profile
+```
+
+Launches an interactive editor with a categorized field menu. Select a field to edit, make your change, then review a before/after diff preview. Each change requires explicit confirmation ("Apply this change? (y/N)") before saving. After each save or cancel, you return to the field menu for additional edits. Choose "Done" to exit.
+
+#### Quick CLI Updates
+
+For scripted workflows or fast one-off changes:
+
+```bash
+# Replace your skills list
+job-radar --update-skills "python,react,typescript"
+
+# Set a new minimum score threshold (0.0-5.0)
+job-radar --set-min-score 3.5
+
+# Replace your target titles
+job-radar --set-titles "Backend Developer,SRE"
+```
+
+All update flags show old/new values after saving and exit without running a search. They cannot be combined with each other or with `--view-profile`/`--edit-profile`.
+
+#### Safety Features
+
+- **Atomic writes** — Profile saves use a temp file + fsync + rename sequence, so an interrupted save never corrupts your profile
+- **Automatic backups** — A timestamped backup is created before every profile update; the 10 most recent backups are kept, older ones are deleted
+- **Schema versioning** — Your profile JSON includes a `schema_version` field; legacy profiles are automatically migrated to the current schema on load
 
 ## Manual Profile Creation (Advanced)
 
