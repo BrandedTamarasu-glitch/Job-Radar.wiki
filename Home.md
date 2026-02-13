@@ -31,6 +31,7 @@ If you're new, follow these pages in order:
 
 ## Reference
 
+- **[FAQ](FAQ)** — Common questions about sources, scoring, staffing firms, and profile limits
 - **[How Scoring Works](How-Scoring-Works)** — Detailed breakdown of how jobs get scored
 - **[Command Reference](Command-Reference)** — Every flag and option explained
 - **[Troubleshooting](Troubleshooting)** — Common problems and how to fix them
