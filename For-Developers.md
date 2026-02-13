@@ -10,6 +10,11 @@ Clone the repository and install in development mode:
 git clone https://github.com/BrandedTamarasu-glitch/Job-Radar.git
 cd Job-Radar
 pip install -e .
+
+# Launch the desktop GUI
+python -m job_radar --gui
+
+# Or run the CLI
 python -m job_radar
 ```
 
@@ -29,6 +34,7 @@ Key runtime dependencies (defined in `pyproject.toml`):
 | `tabulate` | Formatted table output for profile display and terminal reports |
 | `pdfplumber` | PDF resume parsing for skill and title extraction |
 | `rapidfuzz` | Fuzzy string matching for cross-source deduplication |
+| `customtkinter` | Desktop GUI framework (CustomTkinter with system theme support) |
 | `pyrate-limiter` | Rate limiting for API sources (Adzuna, Authentic Jobs) |
 | `python-dotenv` | Environment variable loading for API credentials |
 
@@ -41,7 +47,7 @@ Dev dependencies:
 
 ## Running Tests
 
-The project includes 450+ automated tests organized by module:
+The project includes 452 automated tests organized by module:
 
 | Test File | Count | What It Covers |
 |---|---|---|
@@ -96,6 +102,13 @@ Job-Radar/
 │   ├── __init__.py         # Package version
 │   ├── __main__.py         # python -m job_radar entry point
 │   ├── search.py           # CLI entry point (job-radar command)
+│   ├── gui/                # Desktop GUI application (CustomTkinter)
+│   │   ├── __init__.py     # GUI package init
+│   │   ├── main_window.py  # MainWindow class and launch_gui() entry point
+│   │   ├── profile_form.py # ProfileForm widget (create/edit profile, PDF upload)
+│   │   ├── search_controls.py # SearchControls widget (date range, min score, new-only)
+│   │   ├── tag_chip_widget.py # TagChipWidget for skills and title input
+│   │   └── worker_thread.py   # MockSearchWorker and SearchWorker for background search
 │   ├── sources.py          # Dice + HN Hiring + RemoteOK + WWR fetchers
 │   ├── api_sources.py      # Adzuna + Authentic Jobs API fetchers
 │   ├── scoring.py          # Weighted scoring engine with word-boundary matching
@@ -103,10 +116,10 @@ Job-Radar/
 │   ├── tracker.py          # Cross-run dedup, stats, application tracking
 │   ├── cache.py            # HTTP caching and retry-with-backoff layer
 │   ├── config.py           # Config file loading (~/.job-radar/config.json)
-│   ├── wizard.py           # Interactive first-run setup wizard
+│   ├── wizard.py           # Interactive first-run setup wizard (CLI)
 │   ├── profile_manager.py  # Centralized profile I/O (atomic writes, backups, validation)
 │   ├── profile_display.py  # Formatted profile preview (tabulate tables)
-│   ├── profile_editor.py   # Interactive profile field editor
+│   ├── profile_editor.py   # Interactive profile field editor (CLI)
 │   ├── paths.py            # Path resolution for data, backup, and config dirs
 │   ├── pdf_parser.py       # PDF resume parser (pdfplumber)
 │   ├── dedup.py            # Cross-source fuzzy deduplication (rapidfuzz)

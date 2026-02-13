@@ -2,7 +2,33 @@
 
 Once you've [installed Job Radar](Installation) and [set up your profile](Setting-Up-Your-Profile), you're ready to run your first search.
 
-## Start With a Dry Run
+## GUI Search (Recommended)
+
+If you're using the desktop GUI (`job-radar-gui`), running a search is straightforward:
+
+### 1. Configure Search Settings
+
+The search controls panel lets you adjust:
+
+- **Date range** — how far back to search for job postings (default: last 48 hours)
+- **Minimum score** — the minimum match score for jobs to appear in your report (default: 2.8)
+- **New-only mode** — whether to show only new (unseen) jobs or include previously seen listings
+
+### 2. Click Run Search
+
+Click the **Run Search** button to start. The GUI shows real-time per-source progress as each job board is queried, with job counts updating as results come in. You can see which sources have completed and how many jobs were found from each.
+
+### 3. View Your Results
+
+When the search finishes, the GUI displays a results summary with the total number of jobs found. Click the **Open Report** button to open the HTML report in your default browser.
+
+The report is the same whether you use the GUI or CLI — a Bootstrap-styled HTML page with scored, ranked results.
+
+## CLI Search
+
+If you prefer the terminal, the CLI provides the same search functionality with additional flags for scripted workflows.
+
+### Start With a Dry Run
 
 Before fetching real data, run a dry run to make sure your profile generates sensible search queries:
 
@@ -43,7 +69,7 @@ Manual check URLs would also be generated for: Business Analyst, Senior Business
 
 This shows you exactly which job boards will be searched and what queries will be used. If something looks off, go back and adjust your profile.
 
-## Run the Real Search
+### Run the Real Search
 
 When you're happy with the queries, run it for real:
 
@@ -122,9 +148,11 @@ The HTML report includes interactive features to help you work through your resu
 
 ## Running It Again Tomorrow
 
-The next time you run `job-radar`, it shows a profile preview with your current settings before the search begins (use `--no-wizard` to suppress this). Job Radar remembers what you've already seen. New listings show up as `[NEW]` and previously seen ones are marked accordingly.
+Job Radar remembers what you've already seen. New listings show up as `[NEW]` and previously seen ones are marked accordingly.
 
-To only see new jobs and skip everything you've already reviewed:
+**GUI:** Launch `job-radar-gui` and click Run Search. The new-only checkbox in the search controls filters to unseen jobs only.
+
+**CLI:** The next time you run `job-radar`, it shows a profile preview with your current settings before the search begins (use `--no-wizard` to suppress this). To only see new jobs:
 
 ```bash
 job-radar --new-only

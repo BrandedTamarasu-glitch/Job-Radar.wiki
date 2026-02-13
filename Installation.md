@@ -2,7 +2,9 @@
 
 This guide walks you through getting Job Radar running on your computer. **No Python installation required** — just download the executable for your platform.
 
-> **Current version:** v1.5.0 — see the [Changelog](https://github.com/BrandedTamarasu-glitch/Job-Radar/blob/main/CHANGELOG.md) for what's new.
+> **Current version:** v2.0.0 — see the [Changelog](https://github.com/BrandedTamarasu-glitch/Job-Radar/blob/main/CHANGELOG.md) for what's new.
+>
+> v2.0.0 includes two executables: `job-radar-gui` (desktop GUI, no console window) and `job-radar` (CLI with all flags). Both are included in the download.
 
 ## Step 1: Download
 
@@ -41,9 +43,11 @@ tar -xzf job-radar-vX.X.X-linux.tar.gz
 ## Step 4: First Launch
 
 **Windows:**
-1. Double-click `job-radar.exe` in the extracted folder
+1. Double-click `job-radar-gui.exe` in the extracted folder to launch the desktop GUI
 2. When Windows SmartScreen appears, click "More info" then "Run anyway"
-3. The interactive setup wizard will launch
+3. The GUI welcome screen will appear with a profile form
+
+For CLI access, open a terminal in the extracted folder and run `job-radar.exe` with any flags.
 
 **macOS:**
 
@@ -52,15 +56,13 @@ tar -xzf job-radar-vX.X.X-linux.tar.gz
    xattr -d com.apple.quarantine /Applications/JobRadar.app
    ```
 
-2. **Double-click `JobRadar.app`** to launch
+2. **Double-click `JobRadar.app`** to launch the desktop GUI
 
-   The app will open a Terminal window and run the interactive setup wizard.
-
-**Alternative: Run from Terminal directly**
+**Alternative: Run CLI from Terminal directly**
 
 For advanced users or to create an alias:
 ```bash
-# Run directly
+# Run CLI directly
 /Applications/JobRadar.app/Contents/MacOS/job-radar-cli
 
 # Or create an alias
@@ -71,20 +73,25 @@ source ~/.zshrc
 **Linux:**
 ```bash
 cd job-radar
+
+# Launch the desktop GUI (recommended)
+./job-radar-gui
+
+# Or use the CLI
 ./job-radar
 ```
 
 If you see "Permission denied":
 ```bash
-chmod +x job-radar
-./job-radar
+chmod +x job-radar-gui job-radar
+./job-radar-gui
 ```
 
 ## What's Next
 
-On first launch, the interactive wizard will guide you through setting up your profile. See **[Running Your First Search](Running-Your-First-Search)** for what to expect.
+On first launch, the GUI welcome screen will guide you through setting up your profile with a visual form. If you prefer the CLI, the interactive wizard walks you through the same fields in the terminal. See **[Setting Up Your Profile](Setting-Up-Your-Profile)** for details on both approaches.
 
-On subsequent launches, Job Radar shows a profile preview with your current settings before the search begins, so you can confirm everything looks right.
+On subsequent launches, the GUI shows your current profile and search controls. The CLI shows a profile preview before the search begins.
 
 ## For Developers
 
@@ -96,6 +103,6 @@ If you're a developer who wants to run from source instead:
 
 **Requirements:** Python 3.10+ (macOS, Linux, or Windows)
 
-**Key dependencies:** requests, beautifulsoup4, tabulate, pdfplumber, rapidfuzz, questionary (all installed automatically via `pip install -e .`)
+**Key dependencies:** requests, beautifulsoup4, tabulate, pdfplumber, rapidfuzz, questionary, customtkinter (all installed automatically via `pip install -e .`)
 
 See the [For Developers](For-Developers) page for more details on running tests and building executables.
