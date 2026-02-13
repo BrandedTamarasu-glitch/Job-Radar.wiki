@@ -11,11 +11,11 @@ git clone https://github.com/BrandedTamarasu-glitch/Job-Radar.git
 cd Job-Radar
 pip install -e .
 
-# Launch the desktop GUI
-python -m job_radar --gui
-
-# Or run the CLI
+# Launch the desktop GUI (no arguments = GUI mode)
 python -m job_radar
+
+# Run the CLI (any flag triggers CLI mode)
+python -m job_radar --help
 ```
 
 **Requirements:** Python 3.10+ (macOS, Linux, or Windows)
