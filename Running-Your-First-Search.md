@@ -81,7 +81,7 @@ The search takes about 15-30 seconds depending on your internet connection. You'
 
 ### What's Happening
 
-**Step 1: Fetching** — Job Radar searches all 6 automated sources at the same time (in parallel): Dice, HN Hiring, RemoteOK, We Work Remotely, Adzuna, and Authentic Jobs. (Adzuna and Authentic Jobs require API keys — run `job-radar --setup-apis` to configure them.) You'll also get pre-built search URLs for 4 manual sources (Wellfound, Indeed, LinkedIn, Glassdoor). You'll see a progress counter as each query finishes.
+**Step 1: Fetching** — Job Radar searches all 11 automated sources at the same time (in parallel): Dice, HN Hiring, RemoteOK, We Work Remotely, Jobicy, hiring.cafe, Adzuna, Authentic Jobs, JSearch, USAJobs, and SerpAPI. (Adzuna, Authentic Jobs, JSearch, USAJobs, and SerpAPI require API keys — run `job-radar --setup-apis` to configure them.) You'll also get pre-built search URLs for 4 manual sources (Wellfound, Indeed, LinkedIn, Glassdoor). You'll see a progress counter as each query finishes.
 
 **Step 2: Date Filtering** — Results are filtered to only include jobs posted in the last 48 hours (by default). This is how you avoid scrolling through stale listings.
 

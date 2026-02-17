@@ -46,10 +46,10 @@ Job Radar has two types of sources:
 
 | Type | Sources | How It Works |
 |------|---------|--------------|
-| **Automated** (results appear in report) | Dice, HN Hiring, RemoteOK, We Work Remotely, Adzuna*, Authentic Jobs* | Fetched automatically, scored, and ranked in your report |
-| **Manual URLs** (clickable links in report) | LinkedIn, Indeed, Glassdoor, Wellfound, We Work Remotely | Pre-built search URLs you click to open in your browser |
+| **Automated** (results appear in report) | Dice, HN Hiring, RemoteOK, We Work Remotely, Jobicy, hiring.cafe, Adzuna*, Authentic Jobs*, JSearch*, USAJobs*, SerpAPI* | Fetched automatically, scored, and ranked in your report |
+| **Manual URLs** (clickable links in report) | LinkedIn, Indeed, Glassdoor, Wellfound | Pre-built search URLs you click to open in your browser |
 
-*Adzuna and Authentic Jobs require free API keys — run `job-radar --setup-apis` to configure them.
+*Adzuna, Authentic Jobs, JSearch, USAJobs, and SerpAPI require free API keys — run `job-radar --setup-apis` to configure them.
 
 ### Why am I mostly seeing results from Dice?
 
@@ -92,12 +92,12 @@ Every job is scored 1.0 to 5.0 using 6 weighted components:
 
 | Component | Weight | What It Measures |
 |-----------|--------|------------------|
-| Skill match | 25% | How many of your core skills appear in the listing |
-| Response likelihood | 20% | How likely you are to get a response (staffing firms, direct email, source type) |
-| Title relevance | 15% | How closely the job title matches your target titles |
-| Seniority alignment | 15% | Whether the role's level matches your years of experience |
-| Location fit | 15% | Whether the location matches your preference (remote, city, hybrid) |
-| Domain relevance | 10% | Whether the job's domain aligns with your background |
+| Skills match | 30% | How many of your core skills appear in the listing |
+| Seniority alignment | 20% | Whether the role's level matches your years of experience |
+| Job type alignment | 15% | How closely the job title matches your target titles |
+| Salary alignment | 15% | Compensation vs. your floor |
+| Response likelihood | 10% | How likely you are to get a response (staffing firms, direct email, source type) |
+| Description quality | 10% | Structured data, confidence score |
 
 Jobs with dealbreaker keywords are automatically excluded (score 0). Jobs below your minimum score threshold (default 2.8) are excluded from the report.
 

@@ -215,6 +215,31 @@ If a job you expected to score high came in low (or vice versa):
 
 See [How Scoring Works](How-Scoring-Works) for the full breakdown.
 
+## Auto-Update Problems
+
+### Update check fails or times out
+
+The auto-update check connects to GitHub Releases on startup. If it fails:
+
+**Fix:**
+1. Check your internet connection
+2. GitHub may be experiencing downtime — try again later
+3. The app continues to work normally even if the update check fails
+
+### Downloaded update won't install
+
+If the installer download completes but won't launch:
+
+**Fix:**
+1. Check that the download completed successfully (SHA256 verification should pass)
+2. On Windows: the `.exe` installer may be blocked by SmartScreen — click "More info" then "Run anyway"
+3. On macOS: the `.dmg` may need quarantine removal — `xattr -d com.apple.quarantine <path-to-dmg>`
+4. Try downloading the update manually from the [Releases page](https://github.com/BrandedTamarasu-glitch/Job-Radar/releases/latest)
+
+### I skipped a version and want it back
+
+If you used "Skip this version" and want to reconsider, the next release will still trigger an update notification. Skipping only applies to the specific version you dismissed.
+
 ## General Tips
 
 - **Use `--view-profile` to check your settings** — Before debugging anything else, verify your profile looks correct

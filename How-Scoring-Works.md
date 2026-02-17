@@ -127,6 +127,10 @@ Jobs that don't list a salary are not penalized.
 
 Some job listings (especially freeform Hacker News posts) are harder to parse accurately. If Job Radar isn't confident it extracted the right title, company, or location, the job gets a -0.3 penalty. This prevents badly parsed data from getting artificially high scores.
 
+### Cross-Source Richness Scoring (v2.2.0+)
+
+When the same job appears from multiple sources (e.g., via JSearch and Adzuna), Job Radar keeps the version with the richest data instead of simply using whichever was seen first. Richness is determined by factors like description length, salary data presence, and structured metadata completeness.
+
 ### Dealbreakers
 
 If a job's title, description, or company name contains any of your `dealbreakers` keywords, it's immediately excluded from results. No score is calculated — it just doesn't show up.

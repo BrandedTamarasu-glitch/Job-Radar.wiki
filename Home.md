@@ -10,7 +10,7 @@ It searches jobs posted in the last 24-48 hours by default, so you always see fr
 
 1. **Desktop GUI application** — double-click `job-radar-gui` to launch a window with profile setup, search controls, per-source progress, and an Open Report button (no terminal needed)
 2. **Full CLI access** — run `job-radar` from the terminal with any flags for scripted or advanced workflows
-3. **Searches 6 API sources + 4 manual URLs** — Dice, Hacker News Hiring, RemoteOK, We Work Remotely, Adzuna, Authentic Jobs (APIs) + Wellfound, Indeed, LinkedIn, Glassdoor (manual search URLs)
+3. **Searches 11 API sources + 4 manual URLs** — Dice, HN Hiring, RemoteOK, We Work Remotely, Adzuna, Authentic Jobs, JSearch, USAJobs, SerpAPI, Jobicy, hiring.cafe (APIs) + Wellfound, Indeed, LinkedIn, Glassdoor (manual search URLs)
 4. **PDF resume import** — upload your resume during setup to auto-extract name, skills, titles, and experience (GUI file dialog or CLI wizard prompt)
 5. **GUI profile form** — create or edit your profile with a visual form, field validation, and PDF upload button
 6. **Profile management** — view, edit interactively, or quick-update your profile from the command line without re-running the wizard
@@ -38,13 +38,10 @@ If you're new, follow these pages in order:
 - **[Uninstalling](Uninstalling)** — Complete removal instructions for all platforms
 - **[For Developers](For-Developers)** — Running from source, tests, contributing
 
-## What's New in v2.0.0
+## What's New in v2.2.0
 
-- **Desktop GUI application** — double-click `job-radar-gui` to launch a full graphical interface; no terminal or command-line knowledge needed
-- **GUI profile form** — create and edit your profile with a visual form including field validation, tag chips for skills/titles, and a PDF upload button
-- **GUI search controls** — configure date range, minimum score, and new-only mode, then click Run Search to start
-- **Per-source progress** — the GUI shows real-time progress for each job source with job counts as results come in
-- **Open Report button** — when the search finishes, click to open your HTML report directly from the GUI
-- **Dual executables** — `job-radar-gui` (desktop window, no console) and `job-radar` (CLI with all flags) are both included in the distribution
-- **System theme** — the GUI follows your OS light/dark theme via CustomTkinter
-- **452 tests** — expanded test coverage including GUI components alongside all existing CLI, profile, and report tests
+- **In-app auto-update** — detect new releases, preview changelog, download with progress bar and SHA256 verification, launch installer, skip-version support
+- **hiring.cafe integration** — new free job source (tech job aggregator, no API key required)
+- **Cross-source dedup richness scoring** — when duplicates are found across sources, the richest version (most complete data) is kept
+- **11 API sources** — Dice, HN Hiring, RemoteOK, We Work Remotely, Adzuna, Authentic Jobs, JSearch, USAJobs, SerpAPI, Jobicy, hiring.cafe
+- **664 automated tests** — comprehensive coverage across 21 test files including auto-update and hiring.cafe

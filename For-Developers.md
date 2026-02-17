@@ -47,15 +47,18 @@ Dev dependencies:
 
 ## Running Tests
 
-The project includes 452 automated tests organized by module:
+The project includes 664 automated tests organized by module:
 
 | Test File | Count | What It Covers |
 |---|---|---|
 | Scoring functions | 37 | All `_score_*` functions with parametrized edge cases |
+| Scoring config | 25 | Scoring weights, staffing preference, normalization, live preview |
 | Tracker functions | 11 | Deduplication and stats aggregation with tmp_path isolation |
 | Config module | 23 | Config file parsing, CLI override, defaults, validation |
 | Wizard | 38 | Setup flow, PDF integration, navigation, error handling |
-| API integration | 45 | Adzuna/Authentic Jobs mappers, rate limiting, deduplication |
+| API integration | 50 | All 11 API sources, mappers, rate limiting, deduplication |
+| API config | 18 | API key storage, validation, GUI integration, quota tracking |
+| Rate limits | 16 | Rate limiter cleanup, shared backends, config loading, quota queries |
 | PDF parser | 34 | Extraction, validation, Unicode support, error handling |
 | Report generation | 34 | HTML/Markdown output, clipboard UI, status tracking, accessibility |
 | UX polish | 68 | Banner, help text, progress messages, error handling |
@@ -63,6 +66,12 @@ The project includes 452 automated tests organized by module:
 | Profile display | 16 | Formatted output, field filtering, NO_COLOR compliance |
 | Profile editor | 23 | Field menu, diff preview, editing, validator reuse |
 | CLI update flags | 40 | Validators, handlers, mutual exclusion, integration |
+| Uninstaller | 14 | Backup creation, path enumeration, cleanup scripts, platform detection |
+| Deduplication | 28 | Exact-match URL dedup, richness scoring, multi-source mapping |
+| Entry integration | 46 | GUI/CLI entry points, wizard flow, error handling |
+| Auto-update | 42 | Detection, download, SHA256 verification, installer launch, skip version |
+| Browser | 12 | Report opening, platform detection, error handling |
+| Paths | 16 | Config directory resolution, platform compatibility |
 
 ### Commands
 
@@ -126,7 +135,7 @@ Job-Radar/
 │   ├── rate_limiter.py     # SQLite-backed API rate limiting
 │   ├── deps.py             # OS detection utility
 │   └── staffing_firms.py   # Known staffing firm list for response scoring
-├── tests/                  # 452 automated tests
+├── tests/                  # 664 automated tests
 ├── scripts/                # Build scripts for standalone executables
 ├── results/                # Generated reports (auto-created)
 │   └── tracker.json        # Cross-run dedup and stats
