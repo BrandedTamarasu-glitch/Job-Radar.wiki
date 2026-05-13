@@ -2,7 +2,7 @@
 
 Created: 2026-05-13
 
-This plan tracks the post-v2.2.0 refinement work. The same plan is stored in the repository at `.planning/SPRINT_PLAN.md` for local session continuity.
+This plan tracks the completed post-v2.2.0 refinement work. Job Radar v2.5.0 now includes the follow-on product iteration: richer GUI search controls, an application pipeline, performance/source diagnostics, and faster report review workflows. The historical plan below is retained for continuity.
 
 ## Sprint 0: Baseline & Hygiene
 

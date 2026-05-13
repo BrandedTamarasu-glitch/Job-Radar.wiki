@@ -48,20 +48,40 @@ The color system also uses non-color indicators (border thickness, icons) so col
 
 Jobs scoring 3.5 or above get a detailed breakdown:
 
+- **Why this matched:** A concise summary of the main match signals, including core skill ratio, title rationale, seniority fit, and response likelihood
 - **Posted:** When the job was listed
 - **Rate/Salary:** Compensation if listed
 - **Location:** Where the job is and whether it's remote/hybrid/onsite
 - **Stack match:** Which of your core skills were found in the listing
+- **Missing must-have skills:** Core profile skills that were not found in the listing
+- **Nice-to-have matches / missing nice-to-have skills:** Secondary skills that help explain fit without being treated as hard requirements
 - **Title match:** How closely the job title matches your target titles
 - **Seniority:** Whether the level matches yours
 - **Response likelihood:** How likely you are to hear back (higher for staffing firms, direct email apply, and small companies)
 - **Talking points:** If you added highlights to your profile, relevant ones show up here as cover letter suggestions
+
+### Shortlist and Review Modes
+
+Reports now support a separate **Shortlist** state that is independent from application status. Use it to mark jobs you want to review later without implying that you applied, interviewed, or received a response.
+
+- Click **Shortlist** on any job card or table row to toggle the state
+- Use **Show Shortlist** in the filter controls to focus only on shortlisted jobs
+- Shortlist state persists in browser localStorage under a separate report key
+- Use **Compact View** to hide secondary details while scanning, then switch back to **Detail View** when you need the full breakdown
+
+Keyboard shortcuts:
+
+- `J` / `ArrowDown` — focus the next visible job
+- `K` / `ArrowUp` — focus the previous visible job
+- `C` — copy the currently focused job URL
+- `A` — copy all recommended URLs
 
 ### Copying Job URLs
 
 Every job listing has a **Copy URL** button for quick clipboard access. You can also:
 
 - Click **Copy All Recommended URLs** above the recommended section to batch-copy all high-scoring job URLs (separated by newlines)
+- Press `J` / `K` or arrow keys to move through visible jobs
 - Press `C` to copy the URL of the currently focused job
 - Press `A` to copy all recommended URLs at once
 
@@ -90,6 +110,7 @@ Use the filter controls at the top of your report to hide jobs by application st
 - **Hide Rejected** — Hide jobs that declined your application
 - **Hide Interviewing** — Hide jobs currently in the interview process
 - **Hide Offer** — Hide jobs where you received an offer
+- **Show Shortlist** — Show only jobs you explicitly shortlisted
 - **Show All** — Clear all filters and show everything
 
 Filter state persists across browser sessions, and the visible job count updates with screen reader announcements. Only visible jobs are included when you export to CSV.
@@ -118,7 +139,7 @@ Reports adapt to your screen size:
 
 **Tablet (<992px):** Reduced to 7 core columns (Rank, Score, Title, Company, Location, Status, Link) for easier reading on smaller screens
 
-**Mobile (<768px):** Stacked card layout showing all 11 columns in a vertical format with labeled fields. ARIA roles are restored via JavaScript so screen readers still announce table structure.
+**Mobile (<768px):** Stacked card layout showing all 11 columns in a vertical format with labeled fields, sticky filter controls, full-width action buttons, and larger tap targets. ARIA roles are restored via JavaScript so screen readers still announce table structure.
 
 All interactive elements (copy buttons, status dropdowns, filter controls) remain accessible on mobile devices with appropriate touch target sizing.
 

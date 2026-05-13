@@ -17,8 +17,10 @@ It searches jobs posted in the last 24-48 hours by default, so you always see fr
 7. **Scores every listing 1.0 to 5.0** based on how well it matches your skills, preferred titles, seniority level, location preferences, and more
 8. **Cross-source deduplication** — automatically detects and merges duplicate listings across different job boards
 9. **Tracks what you've already seen** so repeat runs only highlight new jobs
-10. **Generates dual-format reports** — Bootstrap-styled HTML (auto-opens in browser) and Markdown
-11. **Manual search links** — includes Wellfound, Indeed, and LinkedIn search URLs for each query
+10. **Generates dual-format reports** — Bootstrap-styled HTML (auto-opens in browser) and Markdown with shortlist state, compact/detail review, keyboard navigation, and mobile-friendly controls
+11. **Application follow-through** — track statuses, notes, next actions, and export application pipeline data to CSV
+12. **Performance diagnostics** — source timing, cache counters, source health history, and slowest-source diagnostics help explain search speed and source reliability
+13. **Manual search links** — includes Wellfound, Indeed, and LinkedIn search URLs for each query
 
 ## Getting Started
 
@@ -39,10 +41,10 @@ If you're new, follow these pages in order:
 - **[For Developers](For-Developers)** — Running from source, tests, contributing
 - **[Refinement Sprint Plan](Refinement-Sprint-Plan)** — Current cleanup and roadmap plan
 
-## What's New in v2.2.0
+## What's New in v2.5.0
 
-- **In-app auto-update** — detect new releases, preview changelog, download with progress bar and SHA256 verification, launch installer, skip-version support
-- **hiring.cafe integration** — new free job source (tech job aggregator, no API key required)
-- **Cross-source dedup richness scoring** — when duplicates are found across sources, the richest version (most complete data) is kept
-- **11 API sources** — Dice, HN Hiring, RemoteOK, We Work Remotely, Adzuna, Authentic Jobs, JSearch, USAJobs, SerpAPI, Jobicy, hiring.cafe
-- **675 automated tests** — comprehensive coverage across 23 test files including auto-update, hiring.cafe, metadata, and cache behavior
+- **More precise GUI searches** — presets, source toggles, company filters, must-have and nice-to-have skill controls, location strictness, and freshness presets are available directly from the GUI.
+- **Application follow-through** — the GUI now includes an Applications tab, notes, next actions, next-action dates, CSV export, and report filtering for rejected/skipped entries.
+- **Performance visibility** — search summaries and Settings now show source timing, source health history, cache hit/miss counters, slowest-source diagnostics, source-specific cache TTLs, and improved cancellation boundaries.
+- **Faster report review** — reports now include shortlist state, keyboard navigation, compact/detail mode, mobile review improvements, why-this-matched summaries, and grouped must-have/nice-to-have skill callouts.
+- **781 automated tests** — release validation collected 781 tests: 773 passed and 8 skipped.
