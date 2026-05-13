@@ -37,6 +37,7 @@ If you're new, follow these pages in order:
 - **[Troubleshooting](Troubleshooting)** — Common problems and how to fix them
 - **[Uninstalling](Uninstalling)** — Complete removal instructions for all platforms
 - **[For Developers](For-Developers)** — Running from source, tests, contributing
+- **[Refinement Sprint Plan](Refinement-Sprint-Plan)** — Current cleanup and roadmap plan
 
 ## What's New in v2.2.0
 
@@ -44,4 +45,4 @@ If you're new, follow these pages in order:
 - **hiring.cafe integration** — new free job source (tech job aggregator, no API key required)
 - **Cross-source dedup richness scoring** — when duplicates are found across sources, the richest version (most complete data) is kept
 - **11 API sources** — Dice, HN Hiring, RemoteOK, We Work Remotely, Adzuna, Authentic Jobs, JSearch, USAJobs, SerpAPI, Jobicy, hiring.cafe
-- **664 automated tests** — comprehensive coverage across 21 test files including auto-update and hiring.cafe
+- **675 automated tests** — comprehensive coverage across 23 test files including auto-update, hiring.cafe, metadata, and cache behavior

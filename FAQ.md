@@ -92,12 +92,12 @@ Every job is scored 1.0 to 5.0 using 6 weighted components:
 
 | Component | Weight | What It Measures |
 |-----------|--------|------------------|
-| Skills match | 30% | How many of your core skills appear in the listing |
-| Seniority alignment | 20% | Whether the role's level matches your years of experience |
-| Job type alignment | 15% | How closely the job title matches your target titles |
-| Salary alignment | 15% | Compensation vs. your floor |
-| Response likelihood | 10% | How likely you are to get a response (staffing firms, direct email, source type) |
-| Description quality | 10% | Structured data, confidence score |
+| Skills match | 25% | Core and secondary skills found in the title, company, and description |
+| Title relevance | 15% | How closely the job title matches your target titles |
+| Seniority alignment | 15% | Whether the role's level matches your years of experience |
+| Location/arrangement fit | 15% | Remote, hybrid, onsite, and location preferences |
+| Domain relevance | 10% | Domain expertise keywords from your profile |
+| Response likelihood | 20% | Source quality, directness, staffing signals, and listing quality |
 
 Jobs with dealbreaker keywords are automatically excluded (score 0). Jobs below your minimum score threshold (default 2.8) are excluded from the report.
 

@@ -1,0 +1,74 @@
+# Refinement Sprint Plan
+
+Created: 2026-05-13
+
+This plan tracks the post-v2.2.0 refinement work. The same plan is stored in the repository at `.planning/SPRINT_PLAN.md` for local session continuity.
+
+## Sprint 0: Baseline & Hygiene
+
+Goal: make the repo coherent before changing behavior.
+
+- Set up or confirm a local development environment.
+- Install development dependencies with `pip install -e .[dev]`.
+- Run `pytest tests/` and capture the baseline.
+- Sync release metadata across `pyproject.toml`, `job_radar/__init__.py`, docs, and CLI output.
+- Replace stale repository links with `BrandedTamarasu-glitch/Job-Radar`.
+- Add a lightweight guard so version drift is caught by tests.
+
+Status: completed.
+
+## Sprint 1: Reliability Fixes
+
+Goal: remove obvious runtime hazards and environment-sensitive behavior.
+
+- Fix the CLI source-progress callback mismatch so it accepts the same callback contract as the GUI.
+- Reduce broad silent startup exception swallowing in `job_radar/__main__.py` by logging recoverable failures.
+- Move HTTP response cache storage away from the current working directory and into the existing app data path.
+- Add focused tests for callback compatibility, startup logging where practical, and cache path behavior.
+
+Status: completed.
+
+## Sprint 2: Documentation Accuracy
+
+Goal: make user-facing and maintainer docs match the application.
+
+- Correct the FAQ scoring table to match the actual six scoring components and weights.
+- Align source lists, version references, update behavior, and repository links across README, FAQ, WORKFLOW, installer docs, and CLI help.
+- Add a concise developer validation section with setup, test, smoke-test, and release-check commands.
+
+Status: completed.
+
+## Sprint 3: Source Integration Cleanup
+
+Goal: make job sources easier to maintain and debug.
+
+- Introduce a source registry or lightweight `JobSource` interface.
+- Replace long source dispatch branches in `fetch_all` while preserving behavior.
+- Normalize source display names and progress accounting.
+- Surface per-source failures in CLI, GUI, and reports without failing the whole search.
+
+## Sprint 4: Match Quality & Transparency
+
+Goal: help job seekers understand and tune ranking decisions.
+
+- Expand score explanations in reports.
+- Show matched skills, missing important skills, title rationale, compensation uncertainty, and parse confidence notes.
+- Improve dealbreaker matching with phrase and word-boundary handling.
+- Add scoring regression fixtures with expected score bands.
+
+## Sprint 5: Maintainability Refactor
+
+Goal: reduce future change cost without rewriting the app.
+
+- Split `gui/main_window.py` into focused GUI modules.
+- Split `report.py` into Markdown, HTML, template, CSV, and status helpers.
+- Split `sources.py` into API sources, scraper sources, and shared parsing utilities.
+- Keep behavior stable with focused tests around each extraction.
+
+## Sprint 6: Product Polish
+
+Goal: improve first-run and daily-use value.
+
+- Add a sample/demo mode so users can see a report without API keys.
+- Improve zero-results explanations and suggested next actions.
+- Add saved search presets for common target role/market combinations.

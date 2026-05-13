@@ -9,7 +9,7 @@ Clone the repository and install in development mode:
 ```bash
 git clone https://github.com/BrandedTamarasu-glitch/Job-Radar.git
 cd Job-Radar
-pip install -e .
+pip install -e .[dev]
 
 # Launch the desktop GUI (no arguments = GUI mode)
 python -m job_radar
@@ -47,7 +47,7 @@ Dev dependencies:
 
 ## Running Tests
 
-The project includes 664 automated tests organized by module:
+The project includes 675 automated tests organized by module:
 
 | Test File | Count | What It Covers |
 |---|---|---|
@@ -72,12 +72,14 @@ The project includes 664 automated tests organized by module:
 | Auto-update | 42 | Detection, download, SHA256 verification, installer launch, skip version |
 | Browser | 12 | Report opening, platform detection, error handling |
 | Paths | 16 | Config directory resolution, platform compatibility |
+| Cache | 2 | App-data cache path and cache cleanup behavior |
+| Metadata | 1 | Runtime version and package metadata consistency |
 
 ### Commands
 
 ```bash
 # Install dev dependencies
-pip install pytest pytest-mock
+pip install -e .[dev]
 
 # Run all tests
 pytest tests/
@@ -88,6 +90,23 @@ pytest tests/ -v
 # Run a specific test file
 pytest tests/test_scoring.py
 ```
+
+### Validation Checklist
+
+Before opening a PR or cutting a release:
+
+```bash
+# Confirm runtime metadata
+python -m job_radar --version
+
+# Run all tests
+pytest tests/
+
+# Smoke-test CLI help
+python -m job_radar --help
+```
+
+For release builds, also run the platform build script and smoke-test the generated `job-radar --version` executable from `dist/`.
 
 ## Building Executables
 
@@ -119,7 +138,6 @@ Job-Radar/
 │   │   ├── tag_chip_widget.py # TagChipWidget for skills and title input
 │   │   └── worker_thread.py   # MockSearchWorker and SearchWorker for background search
 │   ├── sources.py          # Dice + HN Hiring + RemoteOK + WWR fetchers
-│   ├── api_sources.py      # Adzuna + Authentic Jobs API fetchers
 │   ├── scoring.py          # Weighted scoring engine with word-boundary matching
 │   ├── report.py           # HTML + Markdown report generator
 │   ├── tracker.py          # Cross-run dedup, stats, application tracking
@@ -131,15 +149,12 @@ Job-Radar/
 │   ├── profile_editor.py   # Interactive profile field editor (CLI)
 │   ├── paths.py            # Path resolution for data, backup, and config dirs
 │   ├── pdf_parser.py       # PDF resume parser (pdfplumber)
-│   ├── dedup.py            # Cross-source fuzzy deduplication (rapidfuzz)
-│   ├── rate_limiter.py     # SQLite-backed API rate limiting
+│   ├── deduplication.py    # Cross-source fuzzy deduplication and richness scoring
+│   ├── rate_limits.py      # SQLite-backed API rate limiting
 │   ├── deps.py             # OS detection utility
 │   └── staffing_firms.py   # Known staffing firm list for response scoring
-├── tests/                  # 664 automated tests
+├── tests/                  # 675 automated tests
 ├── scripts/                # Build scripts for standalone executables
-├── results/                # Generated reports (auto-created)
-│   └── tracker.json        # Cross-run dedup and stats
-├── .cache/                 # HTTP response cache (auto-created)
 ├── pyproject.toml          # Package metadata and dependencies
 ├── README.md               # Quick-start guide and command reference
 ├── CHANGELOG.md            # Version history and release notes
