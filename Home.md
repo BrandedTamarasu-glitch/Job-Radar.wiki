@@ -19,8 +19,9 @@ It searches jobs posted in the last 24-48 hours by default, so you always see fr
 9. **Tracks what you've already seen** so repeat runs only highlight new jobs
 10. **Generates dual-format reports** — Bootstrap-styled HTML (auto-opens in browser) and Markdown with shortlist state, compact/detail review, keyboard navigation, and mobile-friendly controls
 11. **Application follow-through** — track statuses, notes, next actions, and export application pipeline data to CSV
-12. **Performance diagnostics** — source timing, cache counters, source health history, and slowest-source diagnostics help explain search speed and source reliability
-13. **Manual search links** — includes Wellfound, Indeed, and LinkedIn search URLs for each query
+12. **Performance diagnostics** — source timing, cache counters, source health history, source strategy recommendations, and slowest-source diagnostics help explain search speed and source reliability
+13. **Privacy-safe feedback diagnostics** — Settings can copy a redacted diagnostics summary for issue reports without exposing profile, search, tracker, or local path contents
+14. **Manual search links** — includes Wellfound, Indeed, and LinkedIn search URLs for each query
 
 ## Getting Started
 
@@ -41,10 +42,11 @@ If you're new, follow these pages in order:
 - **[For Developers](For-Developers)** — Running from source, tests, contributing
 - **[Refinement Sprint Plan](Refinement-Sprint-Plan)** — Current cleanup and roadmap plan
 
-## What's New in v2.5.0
+## What's New
 
-- **More precise GUI searches** — presets, source toggles, company filters, must-have and nice-to-have skill controls, location strictness, and freshness presets are available directly from the GUI.
-- **Application follow-through** — the GUI now includes an Applications tab, notes, next actions, next-action dates, CSV export, and report filtering for rejected/skipped entries.
-- **Performance visibility** — search summaries and Settings now show source timing, source health history, cache hit/miss counters, slowest-source diagnostics, source-specific cache TTLs, and improved cancellation boundaries.
-- **Faster report review** — reports now include shortlist state, keyboard navigation, compact/detail mode, mobile review improvements, why-this-matched summaries, and grouped must-have/nice-to-have skill callouts.
-- **781 automated tests** — release validation collected 781 tests: 773 passed and 8 skipped.
+- **Adaptive command center** — the Profile dashboard now surfaces profile readiness, follow-ups, review queue work, saved-search changes, source-quality issues, and local maintenance signals.
+- **Workflow shortcuts** — Settings can clear a bounded batch of dismissed review items without touching shortlist or maybe-later entries.
+- **Source strategy intelligence** — Settings and Search controls now recommend source/preset actions from recent failures, low-yield sources, high-yield sources, and source-name-normalized diagnostics.
+- **Release readiness** — release support checks, full automated regression, build-script metadata verification, and local Linux artifact verification are tracked in the project planning docs.
+- **Post-release feedback loop** — Settings can copy redacted feedback diagnostics for privacy-safe issue reports, and the next-product-slice candidates are documented.
+- **950 automated tests** — the latest full regression sweep passed 950 tests with 8 skipped.

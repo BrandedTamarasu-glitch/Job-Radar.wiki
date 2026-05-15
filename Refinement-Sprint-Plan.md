@@ -2,7 +2,23 @@
 
 Created: 2026-05-13
 
-This plan tracks the completed post-v2.2.0 refinement work. Job Radar v2.5.0 now includes the follow-on product iteration: richer GUI search controls, an application pipeline, performance/source diagnostics, and faster report review workflows. The historical plan below is retained for continuity.
+This plan tracks the completed post-v2.2.0 refinement work. Job Radar v2.5.0 introduced richer GUI search controls, an application pipeline, performance/source diagnostics, and faster report review workflows. The later Product Iterations F-Y expanded onboarding, saved searches, search review, source strategy, release readiness, and feedback loops. The historical plan below is retained for continuity.
+
+## Product Iteration U-Y: Complete
+
+Completed: 2026-05-15
+
+- **Sprint U: Adaptive Command Center** — dashboard recommendations now surface readiness, follow-up, review queue, saved-search, source-quality, and local maintenance signals.
+- **Sprint V: Workflow Shortcuts & Bulk Actions** — review-state helpers support bounded clearing, and Settings can clear dismissed review items without touching shortlist or maybe-later entries.
+- **Sprint W: Source Strategy & Preset Intelligence** — Settings and Search controls now provide source/preset strategy guidance, source-selection recommendations, and normalized readable source names.
+- **Sprint X: Release Readiness & Regression Sweep** — release support checks, full regression, release-note drafting, Windows build script drift fixes, and local Linux artifact verification are complete.
+- **Sprint Y: Post-Release Feedback Loop** — Settings can copy redacted feedback diagnostics, and the next-product-slice candidates are documented for post-release iteration.
+
+Validation highlights:
+
+- Full automated regression: 950 passed, 8 skipped.
+- Focused feedback diagnostics and release-note/metadata checks: 47 passed.
+- Local Linux artifact build verification: `job-radar-v2.6.0-linux.tar.gz` plus checksum manifest.
 
 ## Sprint 0: Baseline & Hygiene
 

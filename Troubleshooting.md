@@ -164,6 +164,12 @@ All profile updates create automatic timestamped backups in `~/.job-radar/`. If 
 
 ## Search Problems
 
+### Source recommendations are warning about a source
+
+Settings and the Search tab can show source strategy guidance when recent runs suggest a source is failing, low-yield, or especially useful.
+
+**Fix:** Treat these as advisory. Temporarily uncheck unreliable or low-yield sources in Search > Sources, rerun the search, and re-enable them later if you need their coverage. Job Radar does not disable sources automatically.
+
 ### "Fetch failed" warnings
 
 A job board didn't respond or timed out.
@@ -214,6 +220,14 @@ If a job you expected to score high came in low (or vice versa):
 - Short or vague job descriptions score lower because there's less data to match against
 
 See [How Scoring Works](How-Scoring-Works) for the full breakdown.
+
+## Feedback Diagnostics
+
+### Sharing a privacy-safe issue report
+
+Settings includes **Feedback Diagnostics**, a redacted summary designed for issue reports. It includes app version, operating system, aggregate workflow counts, cache file count, and maintenance signals.
+
+**Fix:** Click **Copy Feedback Diagnostics** in Settings and paste it into your issue report. Do not include API keys, resume/profile contents, saved search names, application notes, tracker records, or local filesystem paths. Screenshots should be redacted before sharing.
 
 ## Auto-Update Problems
 

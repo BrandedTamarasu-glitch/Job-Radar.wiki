@@ -47,7 +47,7 @@ Dev dependencies:
 
 ## Running Tests
 
-The project includes 675 automated tests organized by module:
+The project includes 950 automated tests, plus 8 skipped platform/environment-specific checks in the latest full regression sweep.
 
 | Test File | Count | What It Covers |
 |---|---|---|
@@ -84,6 +84,9 @@ pip install -e .[dev]
 # Run all tests
 pytest tests/
 
+# Latest release-readiness sweep
+# 950 passed, 8 skipped
+
 # Run with verbose output
 pytest tests/ -v
 
@@ -106,7 +109,7 @@ pytest tests/
 python -m job_radar --help
 ```
 
-For release builds, also run the platform build script and smoke-test the generated `job-radar --version` executable from `dist/`.
+For release builds, also run the platform build script, verify the generated checksum manifest, and smoke-test the generated `job-radar --version` executable from `dist/`.
 
 ## Building Executables
 
@@ -121,6 +124,8 @@ scripts\build.bat
 ```
 
 Build artifacts are created in the `dist/` directory. See the [Installation](Installation) page for details on how end users install the resulting executables.
+
+Current local Linux artifact verification produced `job-radar-v2.6.0-linux.tar.gz` and `job-radar-v2.6.0-linux.sha256`; release artifact naming is checked by `job_radar.release_verification`.
 
 ## Project Structure
 
