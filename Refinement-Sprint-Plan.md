@@ -18,7 +18,7 @@ Validation highlights:
 
 - Full automated regression: 950 passed, 8 skipped.
 - Focused feedback diagnostics and release-note/metadata checks: 47 passed.
-- Local Linux artifact build verification: `job-radar-v2.6.0-linux.tar.gz` plus checksum manifest.
+- Local Linux artifact build verification: `job-radar-v2.7.0-linux.tar.gz` plus checksum manifest.
 
 ## Sprint 0: Baseline & Hygiene
 

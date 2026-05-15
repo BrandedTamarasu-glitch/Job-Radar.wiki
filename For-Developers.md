@@ -125,7 +125,7 @@ scripts\build.bat
 
 Build artifacts are created in the `dist/` directory. See the [Installation](Installation) page for details on how end users install the resulting executables.
 
-Current local Linux artifact verification produced `job-radar-v2.6.0-linux.tar.gz` and `job-radar-v2.6.0-linux.sha256`; release artifact naming is checked by `job_radar.release_verification`.
+Current local Linux artifact verification produced `job-radar-v2.7.0-linux.tar.gz` and `job-radar-v2.7.0-linux.sha256`; release artifact naming is checked by `job_radar.release_verification`.
 
 ## Project Structure
 
