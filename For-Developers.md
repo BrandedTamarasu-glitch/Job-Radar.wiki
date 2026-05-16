@@ -47,7 +47,7 @@ Dev dependencies:
 
 ## Running Tests
 
-The project includes 950 automated tests, plus 8 skipped platform/environment-specific checks in the latest full regression sweep.
+The project includes 1052 automated tests, plus 8 skipped platform/environment-specific checks in the latest full regression sweep.
 
 | Test File | Count | What It Covers |
 |---|---|---|
@@ -60,7 +60,7 @@ The project includes 950 automated tests, plus 8 skipped platform/environment-sp
 | API config | 18 | API key storage, validation, GUI integration, quota tracking |
 | Rate limits | 16 | Rate limiter cleanup, shared backends, config loading, quota queries |
 | PDF parser | 34 | Extraction, validation, Unicode support, error handling |
-| Report generation | 34 | HTML/Markdown output, clipboard UI, status tracking, accessibility |
+| Report generation and renderers | 137 | HTML/Markdown output, extracted renderer modules, clipboard UI, status tracking, accessibility, safe URL handling, empty states, large-report caps |
 | UX polish | 68 | Banner, help text, progress messages, error handling |
 | Profile manager | 22 | Atomic writes, backups, rotation, schema migration, validation |
 | Profile display | 16 | Formatted output, field filtering, NO_COLOR compliance |
@@ -84,8 +84,8 @@ pip install -e .[dev]
 # Run all tests
 pytest tests/
 
-# Latest release-readiness sweep
-# 950 passed, 8 skipped
+# Latest report-decomposition sweep
+# 1052 passed, 8 skipped
 
 # Run with verbose output
 pytest tests/ -v
@@ -144,7 +144,11 @@ Job-Radar/
 │   │   └── worker_thread.py   # MockSearchWorker and SearchWorker for background search
 │   ├── sources.py          # Dice + HN Hiring + RemoteOK + WWR fetchers
 │   ├── scoring.py          # Weighted scoring engine with word-boundary matching
-│   ├── report.py           # HTML + Markdown report generator
+│   ├── report.py           # HTML + Markdown report orchestration
+│   ├── report_cards.py     # Hero/recommended report cards and sections
+│   ├── report_markdown.py  # Markdown report sections and rows
+│   ├── report_results.py   # HTML result table sections and caps
+│   ├── report_result_rows.py # HTML all-results row rendering
 │   ├── tracker.py          # Cross-run dedup, stats, application tracking
 │   ├── cache.py            # HTTP caching and retry-with-backoff layer
 │   ├── config.py           # Config file loading (~/.job-radar/config.json)
@@ -158,7 +162,7 @@ Job-Radar/
 │   ├── rate_limits.py      # SQLite-backed API rate limiting
 │   ├── deps.py             # OS detection utility
 │   └── staffing_firms.py   # Known staffing firm list for response scoring
-├── tests/                  # 675 automated tests
+├── tests/                  # 1052 automated tests
 ├── scripts/                # Build scripts for standalone executables
 ├── pyproject.toml          # Package metadata and dependencies
 ├── README.md               # Quick-start guide and command reference

@@ -4,6 +4,16 @@ Created: 2026-05-13
 
 This plan tracks the completed post-v2.2.0 refinement work. Job Radar v2.5.0 introduced richer GUI search controls, an application pipeline, performance/source diagnostics, and faster report review workflows. The later Product Iterations F-Y expanded onboarding, saved searches, search review, source strategy, release readiness, and feedback loops. The historical plan below is retained for continuity.
 
+## Review Squad Audit Remediation: Active
+
+Updated: 2026-05-16
+
+Current focus is Sprint 3 of the audit remediation plan: reducing rebase hotspots and duplicated report behavior after the release-trust and persistence work stabilized.
+
+- **Report renderer decomposition:** `job_radar/report.py` now delegates focused behavior to report safety, assets, text, filtering, source warnings, tiers, matching, stats, profile/tracker, manual link, job detail, controls, job attribute, result table, result row, card, and Markdown modules.
+- **Compatibility preserved:** private compatibility wrappers remain in `report.py` where existing tests or downstream imports rely on them.
+- **Validation:** latest full regression passed `1052 passed, 8 skipped`.
+
 ## Product Iteration U-Y: Complete
 
 Completed: 2026-05-15

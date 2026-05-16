@@ -44,9 +44,10 @@ If you're new, follow these pages in order:
 
 ## What's New
 
+- **Report architecture cleanup** — HTML and Markdown report rendering is now split into focused modules for cards, result rows, tables, controls, safety, source warnings, profile/tracker summaries, and Markdown sections while preserving generated report behavior.
 - **Adaptive command center** — the Profile dashboard now surfaces profile readiness, follow-ups, review queue work, saved-search changes, source-quality issues, and local maintenance signals.
 - **Workflow shortcuts** — Settings can clear a bounded batch of dismissed review items without touching shortlist or maybe-later entries.
 - **Source strategy intelligence** — Settings and Search controls now recommend source/preset actions from recent failures, low-yield sources, high-yield sources, and source-name-normalized diagnostics.
 - **Release readiness** — release support checks, full automated regression, build-script metadata verification, and local Linux artifact verification are tracked in the project planning docs.
 - **Post-release feedback loop** — Settings can copy redacted feedback diagnostics for privacy-safe issue reports, and the next-product-slice candidates are documented.
-- **950 automated tests** — the latest full regression sweep passed 950 tests with 8 skipped.
+- **1052 automated tests** — the latest full regression sweep passed 1052 tests with 8 skipped.
