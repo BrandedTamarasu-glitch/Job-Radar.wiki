@@ -47,7 +47,7 @@ Dev dependencies:
 
 ## Running Tests
 
-The project includes 1052 automated tests, plus 8 skipped platform/environment-specific checks in the latest full regression sweep.
+The project includes 1188 automated checks, with 1180 passing tests plus 8 skipped platform/environment-specific checks in the latest full regression sweep.
 
 | Test File | Count | What It Covers |
 |---|---|---|
@@ -84,8 +84,8 @@ pip install -e .[dev]
 # Run all tests
 pytest tests/
 
-# Latest report-decomposition sweep
-# 1052 passed, 8 skipped
+# Latest v2.8.0 release sweep
+# 1180 passed, 8 skipped
 
 # Run with verbose output
 pytest tests/ -v
@@ -125,7 +125,7 @@ scripts\build.bat
 
 Build artifacts are created in the `dist/` directory. See the [Installation](Installation) page for details on how end users install the resulting executables.
 
-Current local Linux artifact verification produced `job-radar-v2.7.0-linux.tar.gz` and `job-radar-v2.7.0-linux.sha256`; release artifact naming is checked by `job_radar.release_verification`.
+Current local Linux artifact verification produced `job-radar-v2.8.0-linux.tar.gz` and `job-radar-v2.8.0-linux.sha256`; release artifact naming is checked by `job_radar.release_verification`.
 
 ## Project Structure
 
@@ -162,7 +162,7 @@ Job-Radar/
 │   ├── rate_limits.py      # SQLite-backed API rate limiting
 │   ├── deps.py             # OS detection utility
 │   └── staffing_firms.py   # Known staffing firm list for response scoring
-├── tests/                  # 1052 automated tests
+├── tests/                  # 1188 automated checks
 ├── scripts/                # Build scripts for standalone executables
 ├── pyproject.toml          # Package metadata and dependencies
 ├── README.md               # Quick-start guide and command reference
