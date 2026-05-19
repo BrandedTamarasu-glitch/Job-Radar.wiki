@@ -6,15 +6,16 @@ This plan tracks the completed post-v2.2.0 refinement work. Job Radar v2.5.0 int
 
 ## Review Squad Audit Remediation: Active
 
-Updated: 2026-05-18
+Updated: 2026-05-19
 
-Current focus is the v2.8.0 release checkpoint for Sprint 3 architecture cleanup: report rendering, source orchestration, shared search helpers, and GUI maintenance helpers have been decomposed while preserving existing behavior.
+Current focus is the v2.8.1 release checkpoint for Sprint 3 architecture cleanup: report rendering, source orchestration, shared search helpers, profile schema helpers, and GUI feedback/status helpers have been decomposed while preserving existing behavior.
 
 - **Report renderer decomposition:** `job_radar/report.py` now delegates focused behavior to report safety, assets, text, filtering, source warnings, tiers, matching, stats, profile/tracker, manual link, job detail, controls, job attribute, result table, result row, card, and Markdown modules.
 - **Source and search decomposition:** source metadata, API dispatch, manual URLs, progress accounting, and shared search orchestration now live in focused helpers instead of long mixed-responsibility branches.
-- **GUI maintenance decomposition:** maintenance and dashboard view-model work now delegates to smaller helpers while keeping the existing Profile and Settings flows stable.
+- **GUI maintenance decomposition:** maintenance, dashboard, Search feedback, Applications feedback, API status, and Settings feedback work now delegates to smaller helpers while keeping existing Profile, Search, Applications, and Settings flows stable.
+- **Profile schema consolidation:** profile years parsing, compensation parsing, range constants, and level derivation now share one helper across CLI, GUI, editor, and validation paths.
 - **Compatibility preserved:** private compatibility wrappers remain in `report.py` where existing tests or downstream imports rely on them.
-- **Validation:** latest full regression passed `1180 passed, 8 skipped`.
+- **Validation:** latest full regression passed `1201 passed, 8 skipped`.
 
 ## Product Iteration U-Y: Complete
 
@@ -28,9 +29,9 @@ Completed: 2026-05-15
 
 Validation highlights:
 
-- Full automated regression: 1180 passed, 8 skipped.
+- Full automated regression: 1201 passed, 8 skipped.
 - Focused feedback diagnostics and release-note/metadata checks: 47 passed.
-- Local Linux artifact build verification: `job-radar-v2.8.0-linux.tar.gz` plus checksum manifest.
+- Local Linux artifact build verification: `job-radar-v2.8.1-linux.tar.gz` plus checksum manifest.
 
 ## Sprint 0: Baseline & Hygiene
 

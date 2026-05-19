@@ -84,8 +84,8 @@ pip install -e .[dev]
 # Run all tests
 pytest tests/
 
-# Latest v2.8.0 release sweep
-# 1180 passed, 8 skipped
+# Latest v2.8.1 release sweep
+# 1201 passed, 8 skipped
 
 # Run with verbose output
 pytest tests/ -v
@@ -125,7 +125,7 @@ scripts\build.bat
 
 Build artifacts are created in the `dist/` directory. See the [Installation](Installation) page for details on how end users install the resulting executables.
 
-Current local Linux artifact verification produced `job-radar-v2.8.0-linux.tar.gz` and `job-radar-v2.8.0-linux.sha256`; release artifact naming is checked by `job_radar.release_verification`.
+Current local Linux artifact verification produced `job-radar-v2.8.1-linux.tar.gz` and `job-radar-v2.8.1-linux.sha256`; release artifact naming is checked by `job_radar.release_verification`.
 
 ## Project Structure
 

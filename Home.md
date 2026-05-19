@@ -44,8 +44,7 @@ If you're new, follow these pages in order:
 
 ## What's New
 
-- **v2.8.0 architecture cleanup** — HTML and Markdown report rendering now delegates focused behavior to report cards, result rows, tables, controls, safety, source warnings, profile/tracker summaries, and Markdown sections while preserving generated report behavior.
-- **Source architecture cleanup** — source metadata, source progress, manual-link generation, API dispatch, and shared search orchestration are split into smaller modules that keep current CLI and GUI behavior stable.
-- **GUI maintenance cleanup** — maintenance and dashboard helpers now delegate view-model work into focused modules while preserving existing user-facing flows.
-- **Source health clarity** — source health labels are named consistently across settings, strategy diagnostics, and search recommendations.
-- **1188 automated checks** — the latest v2.8.0 regression sweep passed 1180 tests with 8 skipped.
+- **v2.8.1 cleanup checkpoint** — additional Search, Applications, Settings, API, uninstall, update-status, and report-opening feedback helpers have moved out of `MainWindow` while preserving existing behavior.
+- **Profile schema helpers** — years-experience parsing, compensation-floor parsing, range constants, and level derivation now live in one shared helper used by the CLI wizard, quick editor, GUI form, and profile validation.
+- **v2.8.0 architecture cleanup** — HTML and Markdown report rendering, source orchestration, shared search helpers, and GUI maintenance helpers now delegate focused behavior into smaller modules while preserving current CLI and GUI behavior.
+- **1210 automated checks** — the latest v2.8.1 regression sweep passed 1201 tests with 8 skipped.
