@@ -2,9 +2,9 @@
 
 This guide walks you through getting Job Radar running on your computer. **No Python installation required** — just download the executable for your platform.
 
-> **Current version:** v2.8.1 — see the [Changelog](https://github.com/BrandedTamarasu-glitch/Job-Radar/blob/main/CHANGELOG.md) for what's new.
+> **Current version:** v2.9.0 — see the [Changelog](https://github.com/BrandedTamarasu-glitch/Job-Radar/blob/main/CHANGELOG.md) for what's new.
 >
-> v2.8.1 includes two executables: `job-radar-gui` (desktop GUI, no console window) and `job-radar` (CLI with all flags). Both are included in the download. After installation, Job Radar checks for updates automatically on startup.
+> v2.9.0 includes two executables: `job-radar-gui` (desktop GUI, no console window) and `job-radar` (CLI with all flags). Both are included in the download. After installation, Job Radar checks for updates automatically on startup.
 
 ## Step 1: Download
 

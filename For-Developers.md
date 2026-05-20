@@ -47,7 +47,7 @@ Dev dependencies:
 
 ## Running Tests
 
-The project includes 1213 automated checks, with 1205 passing tests plus 8 skipped platform/environment-specific checks in the latest full regression sweep.
+The project includes 1213 automated checks, with 1205 passing tests plus 8 skipped platform/environment-specific checks in the v2.9.0 full regression sweep. The v2.9.0 GitHub Actions Release workflow also passed tests, platform builds, installer builds, and release publishing.
 
 | Test File | Count | What It Covers |
 |---|---|---|

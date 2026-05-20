@@ -46,5 +46,5 @@ If you're new, follow these pages in order:
 
 - **Sprint 4 UX polish** — welcome/search states are scroll-safe, Applications actions wrap instead of clipping, and report copy clearly explains offline use plus JSON export/import for status updates.
 - **Docs truth sweep** — source counts, macOS portable paths, and status-sync behavior now match the code and packaged app layout.
-- **v2.8.1 cleanup checkpoint** — additional Search, Applications, Settings, API, uninstall, update-status, and report-opening feedback helpers have moved out of `MainWindow` while preserving existing behavior.
-- **1213 automated checks** — the latest Sprint 4 regression sweep passed 1205 tests with 8 skipped.
+- **v2.9.0 release** — published with Linux, macOS, Windows, installer, and checksum assets after the tag-triggered Release workflow passed.
+- **1213 automated checks** — the v2.9.0 regression sweep passed 1205 tests with 8 skipped.

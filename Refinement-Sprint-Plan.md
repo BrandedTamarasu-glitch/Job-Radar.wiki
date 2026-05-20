@@ -8,7 +8,7 @@ This plan tracks the completed post-v2.2.0 refinement work. Job Radar v2.5.0 int
 
 Updated: 2026-05-20
 
-Current focus is the post-v2.8.1 Sprint 4 polish checkpoint: Sprint 3 architecture cleanup is complete locally, and Sprint 4 has improved minimum-window GUI resilience, Applications action layout, report status-sync messaging, and docs accuracy while preserving existing behavior.
+Current focus is v2.9.0 post-release monitoring and next-slice selection: Sprint 3 architecture cleanup and Sprint 4 UX polish have shipped, improving minimum-window GUI resilience, Applications action layout, report status-sync messaging, and docs accuracy while preserving existing behavior.
 
 - **Report renderer decomposition:** `job_radar/report.py` now delegates focused behavior to report safety, assets, text, filtering, source warnings, tiers, matching, stats, profile/tracker, manual link, job detail, controls, job attribute, result table, result row, card, and Markdown modules.
 - **Source and search decomposition:** source metadata, API dispatch, manual URLs, progress accounting, and shared search orchestration now live in focused helpers instead of long mixed-responsibility branches.
@@ -17,7 +17,7 @@ Current focus is the post-v2.8.1 Sprint 4 polish checkpoint: Sprint 3 architectu
 - **Compatibility preserved:** private compatibility wrappers remain in `report.py` where existing tests or downstream imports rely on them.
 - **Sprint 4 UX polish:** welcome/search states are scroll-safe; Applications header, row, and follow-up queue actions use wrapped grid layouts; report copy clarifies offline viewing and manual JSON export/import for status updates.
 - **Docs truth sweep:** README/wiki-facing source counts, macOS portable paths, and status-sync claims now match current source registries and packaged app layout.
-- **Validation:** latest full regression passed `1205 passed, 8 skipped`; live CustomTkinter construction smoke passed at `700x500`, `900x600`, and widget scales `1.0`/`1.25`.
+- **Validation:** v2.9.0 shipped after full regression passed `1205 passed, 8 skipped`; live CustomTkinter construction smoke passed at `700x500`, `900x600`, and widget scales `1.0`/`1.25`; GitHub Actions Release run `26164927148` passed tests, platform builds, installers, and release publishing.
 
 ## Product Iteration U-Y: Complete
 
@@ -33,7 +33,7 @@ Validation highlights:
 
 - Full automated regression: 1205 passed, 8 skipped.
 - Focused feedback diagnostics and release-note/metadata checks: 47 passed.
-- Local Linux artifact build verification: `job-radar-v2.8.1-linux.tar.gz` plus checksum manifest.
+- Local Linux artifact build verification: `job-radar-v2.9.0-linux.tar.gz` plus checksum manifest.
 
 ## Sprint 0: Baseline & Hygiene
 
