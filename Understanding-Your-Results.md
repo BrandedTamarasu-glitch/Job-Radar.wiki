@@ -98,9 +98,9 @@ Each job card and table row has a **status dropdown** where you can mark jobs as
 | Rejected | Red | Application was declined |
 | Offer | Yellow | You received an offer |
 
-Statuses persist across browser refreshes via localStorage. When you generate a new report, previously tracked statuses are embedded in the HTML so they appear automatically.
+Generated reports work offline after they are created. Known application statuses are embedded in the HTML when the report is generated, and report-side changes persist across browser refreshes via localStorage.
 
-Use the **Export Status Updates** button to download your application statuses as a JSON file for external tracking tools.
+Use the **Export Status Updates** button to download pending report-side status changes as JSON, then use **Applications → Import Status JSON** in the desktop app to merge those updates into the app tracker.
 
 ### Filtering Results
 

@@ -10,18 +10,18 @@ It searches jobs posted in the last 24-48 hours by default, so you always see fr
 
 1. **Desktop GUI application** — double-click `job-radar-gui` to launch a window with profile setup, search controls, per-source progress, and an Open Report button (no terminal needed)
 2. **Full CLI access** — run `job-radar` from the terminal with any flags for scripted or advanced workflows
-3. **Searches 11 API sources + 4 manual URLs** — Dice, HN Hiring, RemoteOK, We Work Remotely, Adzuna, Authentic Jobs, JSearch, USAJobs, SerpAPI, Jobicy, hiring.cafe (APIs) + Wellfound, Indeed, LinkedIn, Glassdoor (manual search URLs)
+3. **Searches 11 automated sources + 5 manual URL builders** — Dice, HN Hiring, RemoteOK, We Work Remotely, Adzuna, Authentic Jobs, JSearch, USAJobs, SerpAPI, Jobicy, hiring.cafe (automated sources) + Wellfound, Indeed, LinkedIn, Glassdoor, and We Work Remotely manual search URLs
 4. **PDF resume import** — upload your resume during setup to auto-extract name, skills, titles, and experience (GUI file dialog or CLI wizard prompt)
 5. **GUI profile form** — create or edit your profile with a visual form, field validation, and PDF upload button
 6. **Profile management** — view, edit interactively, or quick-update your profile from the command line without re-running the wizard
 7. **Scores every listing 1.0 to 5.0** based on how well it matches your skills, preferred titles, seniority level, location preferences, and more
 8. **Cross-source deduplication** — automatically detects and merges duplicate listings across different job boards
 9. **Tracks what you've already seen** so repeat runs only highlight new jobs
-10. **Generates dual-format reports** — Bootstrap-styled HTML (auto-opens in browser) and Markdown with shortlist state, compact/detail review, keyboard navigation, and mobile-friendly controls
-11. **Application follow-through** — track statuses, notes, next actions, and export application pipeline data to CSV
+10. **Generates dual-format reports** — Bootstrap-styled HTML (auto-opens in browser) and Markdown with shortlist state, compact/detail review, keyboard navigation, offline-friendly viewing, and mobile-friendly controls
+11. **Application follow-through** — track statuses, notes, next actions, export application pipeline data to CSV, and import report status updates from exported JSON
 12. **Performance diagnostics** — source timing, cache counters, source health history, source strategy recommendations, and slowest-source diagnostics help explain search speed and source reliability
 13. **Privacy-safe feedback diagnostics** — Settings can copy a redacted diagnostics summary for issue reports without exposing profile, search, tracker, or local path contents
-14. **Manual search links** — includes Wellfound, Indeed, and LinkedIn search URLs for each query
+14. **Manual search links** — includes Wellfound, Indeed, LinkedIn, Glassdoor, and We Work Remotely search URLs for each query
 
 ## Getting Started
 
@@ -44,7 +44,7 @@ If you're new, follow these pages in order:
 
 ## What's New
 
+- **Sprint 4 UX polish** — welcome/search states are scroll-safe, Applications actions wrap instead of clipping, and report copy clearly explains offline use plus JSON export/import for status updates.
+- **Docs truth sweep** — source counts, macOS portable paths, and status-sync behavior now match the code and packaged app layout.
 - **v2.8.1 cleanup checkpoint** — additional Search, Applications, Settings, API, uninstall, update-status, and report-opening feedback helpers have moved out of `MainWindow` while preserving existing behavior.
-- **Profile schema helpers** — years-experience parsing, compensation-floor parsing, range constants, and level derivation now live in one shared helper used by the CLI wizard, quick editor, GUI form, and profile validation.
-- **v2.8.0 architecture cleanup** — HTML and Markdown report rendering, source orchestration, shared search helpers, and GUI maintenance helpers now delegate focused behavior into smaller modules while preserving current CLI and GUI behavior.
-- **1210 automated checks** — the latest v2.8.1 regression sweep passed 1201 tests with 8 skipped.
+- **1213 automated checks** — the latest Sprint 4 regression sweep passed 1205 tests with 8 skipped.

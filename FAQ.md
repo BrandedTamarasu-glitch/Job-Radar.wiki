@@ -9,7 +9,7 @@ No hard limit, but there are practical considerations:
 **Titles:**
 - The first 4 titles generate search queries on Dice
 - The first 2 are also searched on RemoteOK and We Work Remotely
-- The first 3 generate manual search URLs for LinkedIn, Indeed, Glassdoor, and Wellfound
+- The first 3 generate manual search URLs for LinkedIn, Indeed, Glassdoor, Wellfound, and We Work Remotely
 - All titles (regardless of count) are used for **scoring** — a job mentioning any of your titles gets a higher title relevance score
 
 **Skills:**
@@ -47,7 +47,7 @@ Job Radar has two types of sources:
 | Type | Sources | How It Works |
 |------|---------|--------------|
 | **Automated** (results appear in report) | Dice, HN Hiring, RemoteOK, We Work Remotely, Jobicy, hiring.cafe, Adzuna*, Authentic Jobs*, JSearch*, USAJobs*, SerpAPI* | Fetched automatically, scored, and ranked in your report |
-| **Manual URLs** (clickable links in report) | LinkedIn, Indeed, Glassdoor, Wellfound | Pre-built search URLs you click to open in your browser |
+| **Manual URLs** (clickable links in report) | LinkedIn, Indeed, Glassdoor, Wellfound, We Work Remotely | Pre-built search URLs you click to open in your browser |
 
 *Adzuna, Authentic Jobs, JSearch, USAJobs, and SerpAPI require free API keys — run `job-radar --setup-apis` to configure them.
 
@@ -60,7 +60,7 @@ Dice tends to dominate automated results because:
 
 **To get more diverse results:**
 - **Set up Adzuna API keys** (`job-radar --setup-apis`) — Adzuna aggregates from company career pages and job boards, significantly increasing result volume and variety
-- **Check the manual URL links** at the bottom of your report — LinkedIn, Indeed, Glassdoor, and Wellfound searches are pre-built for you
+- **Check the manual URL links** at the bottom of your report — LinkedIn, Indeed, Glassdoor, Wellfound, and We Work Remotely searches are pre-built for you
 - RemoteOK and HN Hiring results also appear automatically but tend to have lower volume
 
 ### Why doesn't Job Radar scrape LinkedIn or Indeed directly?

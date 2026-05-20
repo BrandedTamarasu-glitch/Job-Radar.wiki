@@ -47,7 +47,7 @@ Dev dependencies:
 
 ## Running Tests
 
-The project includes 1188 automated checks, with 1180 passing tests plus 8 skipped platform/environment-specific checks in the latest full regression sweep.
+The project includes 1213 automated checks, with 1205 passing tests plus 8 skipped platform/environment-specific checks in the latest full regression sweep.
 
 | Test File | Count | What It Covers |
 |---|---|---|
@@ -56,7 +56,7 @@ The project includes 1188 automated checks, with 1180 passing tests plus 8 skipp
 | Tracker functions | 11 | Deduplication and stats aggregation with tmp_path isolation |
 | Config module | 23 | Config file parsing, CLI override, defaults, validation |
 | Wizard | 38 | Setup flow, PDF integration, navigation, error handling |
-| API integration | 50 | All 11 API sources, mappers, rate limiting, deduplication |
+| API integration | 61 | All 11 automated sources, mappers, rate limiting, deduplication |
 | API config | 18 | API key storage, validation, GUI integration, quota tracking |
 | Rate limits | 16 | Rate limiter cleanup, shared backends, config loading, quota queries |
 | PDF parser | 34 | Extraction, validation, Unicode support, error handling |
@@ -73,7 +73,7 @@ The project includes 1188 automated checks, with 1180 passing tests plus 8 skipp
 | Browser | 12 | Report opening, platform detection, error handling |
 | Paths | 16 | Config directory resolution, platform compatibility |
 | Cache | 2 | App-data cache path and cache cleanup behavior |
-| Metadata | 1 | Runtime version and package metadata consistency |
+| Metadata | 6 | Runtime/package metadata, release build metadata, workflow action runtimes, and public source-count documentation |
 
 ### Commands
 
@@ -84,8 +84,8 @@ pip install -e .[dev]
 # Run all tests
 pytest tests/
 
-# Latest v2.8.1 release sweep
-# 1201 passed, 8 skipped
+# Latest Sprint 4 sweep
+# 1205 passed, 8 skipped
 
 # Run with verbose output
 pytest tests/ -v

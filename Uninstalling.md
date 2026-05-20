@@ -92,7 +92,7 @@ If you created a shell alias in `.zshrc` or `.bashrc`:
 nano ~/.zshrc
 
 # Find and delete this line:
-# alias job-radar="/Applications/JobRadar.app/Contents/MacOS/job-radar-cli"
+# alias job-radar="/Applications/JobRadar.app/Contents/MacOS/job-radar"
 
 # Save and reload
 source ~/.zshrc

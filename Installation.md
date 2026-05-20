@@ -2,16 +2,18 @@
 
 This guide walks you through getting Job Radar running on your computer. **No Python installation required** — just download the executable for your platform.
 
-> **Current version:** v2.2.0 — see the [Changelog](https://github.com/BrandedTamarasu-glitch/Job-Radar/blob/main/CHANGELOG.md) for what's new.
+> **Current version:** v2.8.1 — see the [Changelog](https://github.com/BrandedTamarasu-glitch/Job-Radar/blob/main/CHANGELOG.md) for what's new.
 >
-> v2.2.0 includes two executables: `job-radar-gui` (desktop GUI, no console window) and `job-radar` (CLI with all flags). Both are included in the download. After installation, Job Radar checks for updates automatically on startup — no need to manually download future releases.
+> v2.8.1 includes two executables: `job-radar-gui` (desktop GUI, no console window) and `job-radar` (CLI with all flags). Both are included in the download. After installation, Job Radar checks for updates automatically on startup.
 
 ## Step 1: Download
 
 Go to the [GitHub Releases page](https://github.com/BrandedTamarasu-glitch/Job-Radar/releases/latest) and download the file for your operating system:
 
-- **Windows:** `job-radar-vX.X.X-windows.zip`
-- **macOS:** `job-radar-vX.X.X-macos.zip`
+- **Windows installer:** `Job-Radar-Setup-vX.X.X.exe`
+- **Windows portable:** `job-radar-vX.X.X-windows.zip`
+- **macOS DMG:** `Job-Radar-vX.X.X-macos.dmg`
+- **macOS portable:** `job-radar-vX.X.X-macos.zip`
 - **Linux:** `job-radar-vX.X.X-linux.tar.gz`
 
 ## Step 2: Security Warnings
@@ -32,8 +34,8 @@ Go to the [GitHub Releases page](https://github.com/BrandedTamarasu-glitch/Job-R
 3. Open the extracted `job-radar` folder
 
 **macOS:**
-1. Double-click the downloaded ZIP file to extract it
-2. Drag `JobRadar.app` to your Applications folder (optional but recommended)
+1. Double-click the downloaded ZIP file to extract it, or double-click the DMG to mount it
+2. Drag `JobRadar.app` to your Applications folder if using the DMG, or leave it in the portable ZIP extraction folder
 
 **Linux:**
 ```bash
@@ -53,7 +55,7 @@ For CLI access, open a terminal in the extracted folder and run `job-radar.exe` 
 
 1. **Remove quarantine attribute** (required for unsigned apps):
    ```bash
-   xattr -d com.apple.quarantine /Applications/JobRadar.app
+   xattr -d com.apple.quarantine /path/to/JobRadar.app
    ```
 
 2. **Double-click `JobRadar.app`** to launch the desktop GUI
@@ -62,11 +64,14 @@ For CLI access, open a terminal in the extracted folder and run `job-radar.exe` 
 
 For advanced users or to create an alias:
 ```bash
-# Run CLI directly
-/Applications/JobRadar.app/Contents/MacOS/job-radar-cli
+# Run CLI directly after installing the app in /Applications
+/Applications/JobRadar.app/Contents/MacOS/job-radar
+
+# Or run it from a portable ZIP extraction
+/path/to/JobRadar.app/Contents/MacOS/job-radar
 
 # Or create an alias
-echo 'alias job-radar="/Applications/JobRadar.app/Contents/MacOS/job-radar-cli"' >> ~/.zshrc
+echo 'alias job-radar="/Applications/JobRadar.app/Contents/MacOS/job-radar"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
